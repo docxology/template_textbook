@@ -1,3 +1,11 @@
+---
+header-includes:
+  - |
+    ```{=latex}
+    \usepackage{setspace}
+    ```
+---
+
 # Front Matter
 
 <!-- This file is the first front-matter document rendered (see
