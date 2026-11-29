@@ -38,15 +38,9 @@ uv run python scripts/audit/copy_exemplar.py \
   --new-name my_textbook
 ```
 
-Fallback when the helper is unavailable:
-
-```bash
-rsync -a \
-  --exclude '.venv/' --exclude '.pytest_cache/' --exclude '.ruff_cache/' \
-  --exclude 'htmlcov/' --exclude 'output/' --exclude 'rendered/' --exclude '*.egg-info/' \
-  --exclude '.lake/' --exclude 'lake-packages/' \
-  projects/templates/template_textbook/ projects/working/my_textbook/
-```
+If the helper is unavailable, prepare the Template checkout using the
+[clean-copy guide](https://github.com/docxology/template/blob/87704feae0a4490ef7dad9c931d268e8c30273c2/docs/guides/fork-an-exemplar.md#clean-copy) and rerun the command above.
+The helper applies the new project name and writes `.template-export.json`.
 
 ## Required Post-Fork Edits
 
