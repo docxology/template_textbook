@@ -113,3 +113,18 @@ Strict by default; pass `--lenient` only for partial-tree progress checks. Toget
 the integrity tests this is how you grow the book to hundreds of pages and stay
 confident the contract is still green — see the
 [authoring guide](authoring_guide.md).
+
+### Check generated diagrams
+
+After the [locked setup](development.md), audit the existing standalone
+Mermaid files without network access.
+
+```bash
+uv run --offline --no-sync --python 3.14 python scripts/audit_textbook_quality.py --check-generated
+```
+
+The audit matches the [diagram specification](../src/mermaid/diagram_specs.yaml)
+by filename stem under `output/figures/mermaid/`. Each declared name accepts
+a rendered `.png` or a `.mmd` source fallback. A missing name or an extra
+`.png` or `.mmd` name returns status 1. Run the inventory check after the
+[diagram producer](visualization_guide.md#diagrams-srcmermaid).
