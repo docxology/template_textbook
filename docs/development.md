@@ -25,7 +25,7 @@ uv run --no-sync python scripts/scaffold_chapter.py
 uv run --no-sync python scripts/generate_figures.py
 uv run --no-sync python scripts/generate_diagrams.py
 uv run --no-sync python scripts/analysis.py
-uv run --no-sync python scripts/audit_textbook_quality.py
+uv run --no-sync python scripts/audit_textbook_quality.py --check-generated
 uv run --no-sync python -m pytest tests/ --cov=src --cov-fail-under=90
 
 # Route the pinned renderer's inline Mermaid assets to the project output.
@@ -40,7 +40,8 @@ uv run --no-sync python scripts/pipeline/stage_04_validate.py --project working/
 ```
 
 The scaffold command leaves existing chapters, labs, and question banks in
-place. The structural audit accepts the exemplar's marked stubs. A filled fork
+place. The audit checks the [standalone diagram inventory](testing_guide.md#check-generated-diagrams)
+and accepts the exemplar's marked stubs. A filled fork
 can use `scripts/audit_textbook_quality.py --require-complete` to require zero
 reported stubs. The modelling script writes `output/data/worked_model_summary.json`.
 Figures and diagrams go to `output/figures/`.
