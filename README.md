@@ -1,5 +1,7 @@
 # The Template Textbook — Modular, Fillable Book Scaffold
 
+**Publication:** The Template Textbook — Modular, Fillable Book Scaffold — Daniel Ari Friedman. Archived on Zenodo: [10.5281/zenodo.20533125](https://doi.org/10.5281/zenodo.20533125) · [Cite this work](CITATION.cff)
+
 A domain-neutral exemplar that demonstrates the **book-length manuscript** shape
 for this research-template monorepo: a data-driven manuscript (parts → chapters →
 labs → question banks), a tested computational backbone under `src/`,
