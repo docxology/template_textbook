@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import argparse
 
-from _bootstrap import MANUSCRIPT, PROJECT as PROJECT_DIR, ensure_project_paths
+from _bootstrap import PROJECT as PROJECT_DIR, ensure_project_paths
 
 ensure_project_paths()
 
@@ -30,7 +30,7 @@ def main() -> int:
     mode.add_argument(
         "--require-complete",
         action="store_true",
-        help="Fail when any audited unit intro or chapter still contains stub markers.",
+        help="Fail when any configured manuscript section or companion contains draft markers.",
     )
     parser.add_argument(
         "--check-generated",
@@ -39,7 +39,7 @@ def main() -> int:
     )
     args = parser.parse_args()
 
-    config = load_config(MANUSCRIPT)
+    config = load_config(PROJECT_DIR / "manuscript")
     report = run_manuscript_audit(
         PROJECT_DIR,
         config,

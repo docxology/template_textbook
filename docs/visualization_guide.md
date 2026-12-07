@@ -15,8 +15,9 @@ of matplotlib figure:
    - `plot_saturating_response`
    - `plot_exponential_decay`
    - `plot_linear_fit`
-2. **Chapter placeholders** — `generate_chapter_placeholders()` emits one neutral
-   titled placeholder per chapter in `config.yaml`, via `placeholder_overview()`.
+2. **Chapter figures** — `generate_chapter_figures()` emits one uniquely named
+   figure per chapter. Filled chapters can own source-bound plots; unfinished
+   canonical chapters receive tested model figures; only new drafts receive neutral `<part_id>_<stem>.png` placeholders.
 
 `generate_all_figures(output_dir, config=None)` produces all of them. The shared
 helpers [`src/visualization/_scaffold.py`](../src/visualization/_scaffold.py)
@@ -24,19 +25,19 @@ helpers [`src/visualization/_scaffold.py`](../src/visualization/_scaffold.py)
 deterministic.
 
 The committed cover image
-[`docs/manuscript/assets/cover/template_textbook_cover.png`](manuscript/assets/cover/template_textbook_cover.png)
+[`manuscript/assets/cover/template_textbook_cover.png`](../manuscript/assets/cover/template_textbook_cover.png)
 is itself a deterministic, tested artifact: regenerate it by calling
 `cover_art(output_dir)` from [`src/visualization/plots.py`](../src/visualization/plots.py)
 (byte-stable nested modular blocks), then copy the result over the tracked asset.
 
 ### The filename contract
 
-Each chapter placeholder is named **`<part_id>_<stem>.png`** — for example
-`part_0_orientation.png`, `part_I_first_principles.png`. The scaffolded chapter
-uses this relative path from `docs/manuscript/<part>/`.
+Each chapter figure is named **`<part_id>_<stem>.png`** — for example
+`part_0_orientation.png`, `part_I_first_principles.png`. This exactly matches the
+image path the scaffolded chapter already references:
 
 ```markdown
-![Overview schematic …](../../../output/figures/part_0_orientation.png){#fig:part_0_orientation width=90%}
+![Overview schematic …](../../output/figures/part_0_orientation.png){#fig:part_0_orientation width=90%}
 ```
 
 Because the filename is derived from the same `ChapterRef` the manuscript uses,
@@ -90,18 +91,13 @@ To replace a chapter's generated placeholder with a real, data-driven figure:
 2. **Add a plot function** in `plots.py` that imports the model function, builds
    the figure with `_scaffold.new_figure`, and saves it with `save_figure` under
    the **same filename** the chapter references: `<part_id>_<stem>.png`. Override
-   the placeholder by registering it in `generate_all_figures` (or replacing the
-   corresponding `generate_chapter_placeholders` entry).
+   the placeholder by registering it in `generate_chapter_figures`.
 3. **Regenerate** with `uv run python scripts/generate_figures.py` and confirm
    `output/figures/<part_id>_<stem>.png` exists.
-4. **Update the chapter** so the figure caption and the preceding `<!-- alt: ... -->`
+4. **Update the chapter** so the figure caption and the `<!-- alt: ... -->`
    comment describe the real figure (the image path is already correct).
-5. **Run the visualization tests** (see the [testing guide](testing_guide.md)).
-   For a standalone checkout, follow the [development guide](development.md)
-   to prepare the locked Python 3.14 dev environment and put the pinned Template
-   checkout on `PYTHONPATH` for the shared figure validator. From the project root,
-   run `uv run --locked --extra dev --python 3.14 python -m pytest tests/test_visualization.py`.
-   Mermaid CLI and Chromium are used for the diagram rendering below.
+5. **Run the visualization tests** (see the [testing guide](testing_guide.md)):
+   `uv run --extra dev python -m pytest tests/test_visualization.py`.
 
 Keep figures deterministic: fixed seeds, fixed sizes via `new_figure`, no
 timestamps or randomised colours. The same input must always produce the same
@@ -129,5 +125,13 @@ Without a reachable browser, diagrams degrade gracefully to fenced code blocks i
 the output and `src/mermaid` writes `.mmd` source instead of PNG — the build
 never hard-fails. With it, the combined PDF embeds the rendered diagrams (verified:
 18 inline diagrams render into the book — one per chapter across the 12
-chapters in `docs/manuscript/part_0/` through `docs/manuscript/part_III/`, one in
+chapters in `manuscript/part_0/` through `manuscript/part_III/`, one in
 `appendix_authoring_guide.md`, and five in `appendix_format_gallery.md`).
+
+For the verified local macOS rendering environment, the installed Mermaid CLI can use the existing Chrome without a browser download:
+
+```bash
+PUPPETEER_EXECUTABLE_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" uv run python scripts/generate_diagrams.py
+```
+
+If the selected browser is missing or fails, the diagram script records source fallbacks. Inspect its PNG count before claiming graphical acceptance. Record the browser and CLI versions with rendering evidence because identical source alone does not pin the rendering environment.

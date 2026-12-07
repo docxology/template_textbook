@@ -1,7 +1,7 @@
 # `template_textbook/docs/` — Agent Guide
 
-Documentation set for the **fillable book-length scaffold** exemplar. The book's
-structure is data-driven from [`manuscript/config.yaml`](manuscript/config.yaml);
+Documentation set for the **authored book and separate draft scaffold** exemplar. The book's
+structure is data-driven from [`../manuscript/config.yaml`](../manuscript/config.yaml);
 a tested `src/textbook` engine scaffolds/validates/illustrates the manuscript;
 thin `scripts/` orchestrators wire it into the reproducible pipeline.
 
@@ -19,7 +19,7 @@ thin `scripts/` orchestrators wire it into the reproducible pipeline.
 ## Contracts agents must honor
 
 - **Single source of truth:** the book's parts/chapters/labs/figures are declared
-  in `docs/manuscript/config.yaml`. Do not hard-code structure in prose or scripts.
+  in `manuscript/config.yaml`. Do not hard-code structure in prose or scripts.
 - **Thin orchestrators:** logic lives in `src/textbook/`; `scripts/*.py` only
   coordinate I/O, figure generation, and audits.
 - **No mocks; deterministic:** real data, fixed seeds, `MPLBACKEND=Agg`.
@@ -28,11 +28,11 @@ thin `scripts/` orchestrators wire it into the reproducible pipeline.
 
 ## Status
 
-This exemplar is a **tracked public canonical project** (see the monorepo's
+This exemplar is a **tracked public canonical project** (see
 [`docs/_generated/active_projects.md`](https://github.com/docxology/template/blob/main/docs/_generated/active_projects.md)).
 Published on Zenodo (concept DOI `10.5281/zenodo.20533125`).
 
 ## See also
 
 - [`../AGENTS.md`](../AGENTS.md) — project map + promotion checklist
-- [`infrastructure/`](https://github.com/docxology/template/tree/main/infrastructure) — Layer-1 engine the monorepo stages call (not shipped in a standalone mirror)
+- [`../../../../infrastructure`](../../../../infrastructure) — Layer-1 engine the scripts call

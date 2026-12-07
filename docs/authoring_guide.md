@@ -1,7 +1,7 @@
 # Authoring Guide
 
 This is the developer-facing companion to the in-book authoring appendix
-([`appendix_authoring_guide.md`](manuscript/appendices/appendix_authoring_guide.md)).
+([`appendix_authoring_guide.md`](../manuscript/appendices/appendix_authoring_guide.md)).
 It walks the full fill-the-stubs workflow and shows how to scale the book to
 hundreds or thousands of pages while keeping the contract green.
 
@@ -11,11 +11,11 @@ hand-build structure, numbering, or figure paths.
 
 ## 1. Scaffold (or grow) the structure
 
-A fresh scaffold is already in place. To add a chapter or a whole part, edit
-[`docs/manuscript/config.yaml`](manuscript/config.yaml):
+The canonical book is authored. For a new draft, To add a chapter or a whole part, edit
+[`manuscript/config.yaml`](../manuscript/config.yaml):
 
 ```yaml
-parts:
+units:
   - id: part_I
     title: "Fundamentals"
     label: "I"
@@ -36,7 +36,7 @@ uv run python scripts/scaffold_chapter.py --force    # overwrite (destructive)
 ```
 
 [`scaffold_chapter.py`](../scripts/scaffold_chapter.py) writes the chapter under
-`docs/manuscript/<part>/`, plus its `labs/<part_id>/lab_<stem>.md` and
+`manuscript/<part>/`, plus its `labs/<part_id>/lab_<stem>.md` and
 `questions/<part_id>/q_<stem>.md`, each contract-complete but stub-heavy.
 Existing files are never touched without `--force`. To skip a chapter without
 deleting it, add `enabled: false` to its config entry.
@@ -60,12 +60,12 @@ Replace each marker with real content while obeying the contract (see the
 
 - **Write objectives, prose, summaries** over the `STUB`/`TODO`/`TKTK` markers.
 - **Cite real sources** with `[@key]` — and add the entry to
-  [`references.bib`](manuscript/references.bib). If you introduce a new
+  [`references.bib`](../manuscript/references.bib). If you introduce a new
   permanent contract key, add it to `CITATION_KEYS` in
   [`src/textbook/constants.py`](../src/textbook/constants.py) so the integrity
   test keeps `references.bib` in sync.
 - **Link key terms** with `[**term**](#gl:<anchor>)` — defined in
-  [`glossary.md`](manuscript/glossary.md); new permanent anchors go in
+  [`glossary.md`](../manuscript/glossary.md); new permanent anchors go in
   `GLOSSARY_ANCHORS`.
 - **Cross-reference, never number.** Use `[@fig:..]`, `[@tbl:..]`, `[@eq:..]`,
   `[@sec:..]`. Do not type "Figure 4.1" — pandoc-crossref assigns the numbers.
@@ -90,11 +90,6 @@ uv run python scripts/audit_textbook_quality.py
 uv run --extra dev python -m pytest --cov=src --cov-fail-under=90   # if you touched src/
 ```
 
-The integrity-test command imports the monorepo-only
-`infrastructure.validation.content` package, so it collects only from a
-`docxology/template` checkout (see the [testing guide](testing_guide.md)); the
-audit CLI and the rest of the suite run in a standalone mirror.
-
 The integrity tests fail fast on a missing required section, an undefined
 citation or glossary anchor, or a chapter/lab/question that the config declares
 but disk is missing — so the contract stays enforced, not aspirational.
@@ -118,9 +113,9 @@ The scaffold is built to grow without drifting. To go big:
 - **Lean on the audit table.** `audit_textbook_quality.py` reports stub and word
   counts per chapter, so you always know which chapters are still skeletons and
   which are full — your burn-down for a large book.
-- **Run the audit CLI in strict mode (default) in CI** once the book is meant to
+- **Run the audit CLI with `--require-complete` in CI** once the book is meant to
   be complete. Pass `--lenient` only for partial-tree progress checks.
 
 Because structure, numbering, references, glossary, and figure paths are all
 contract-checked from one config, a 1,000-page book obeys exactly the same rules
-as the 12-chapter scaffold — you only ever add content, never re-plumb the book.
+as the canonical 12-chapter book — you only ever add content, never re-plumb the book.

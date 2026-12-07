@@ -30,12 +30,10 @@ Violating any of them fails `scripts/audit_textbook_quality.py` or
 A chapter file (`part_<label>/<stem>.md`) MUST contain, in roughly this order:
 
 - **A labelled H1 heading:** `# Title {#sec:<part>_<stem>}`
-- **One figure** with a descriptive caption and a preceding `<!-- alt: ... -->` comment.
+- **One figure** with descriptive caption and an `<!-- alt: ... -->` comment.
   Use this form (replace `<part>_<stem>` with a real generated filename):
   ```text
-  <!-- alt: Describe the image. -->
-
-  ! [caption](../../../output/figures/<part>_<stem>.png){#fig:<part>_<stem> width=90%}
+  ! [caption](../output/figures/<part>_<stem>.png){#fig:<part>_<stem> width=90%}
   ```
   (In manuscript prose, remove the intentional space between `!` and `[` to produce the live link.)
 - **A metadata badge:** the `<!-- chapter-metadata-badge -->` marker followed by a
@@ -69,9 +67,9 @@ rather than by hand.
 
 - Cite with `[@key]`; multiple citations with `[@a; @b]`.
 - Every `[@key]` MUST resolve in [`references.bib`](references.bib). The valid keys
-  are: `smith2020foundations`, `doe2019methods`, `lee2021systems`,
-  `garcia2022dynamics`, `patel2018models`, `nguyen2023synthesis`, `kim2020data`,
-  `brown2017principles`, `wilson2021analysis`, `taylor2019theory`.
+  are: `box1976science`, `sandve2013ten`, `nyquist1932regeneration`,
+  `lorenz1963deterministic`, `may1976simple`, `wilkinson2016fair`, `shannon1948mathematical`,
+  `turing1937computable`, `wilson2014best`, `taschuk2017ten`.
 - To cite a new source, add the entry to `references.bib` first.
 
 ## Glossary Rules
@@ -85,11 +83,7 @@ rather than by hand.
 
 ## Before You Commit
 
-Run both from the project directory — this repository root in a standalone
-mirror, or `projects/templates/template_textbook/` inside the monorepo (the
-audit CLI resolves the project from that directory; it has no `--project` flag):
-
 ```bash
-uv run python scripts/audit_textbook_quality.py
-uv run --extra dev python -m pytest tests/ -v
+uv run python scripts/audit_textbook_quality.py --project templates/template_textbook
+uv run --extra dev python -m pytest projects/templates/template_textbook/tests/ -v
 ```

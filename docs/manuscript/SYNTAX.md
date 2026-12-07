@@ -6,17 +6,15 @@ filter. For the rules governing *where* these must appear, see [`AGENTS.md`](AGE
 
 ## Figures
 
-Reference a generated PNG, give it a label, and add an alt-text comment.
-From a chapter under `docs/manuscript/<part>/`, use
-`../../../output/figures/`.
+Reference a generated PNG, give it a label, and add an alt-text comment:
 
 ```markdown
+# In a chapter (manuscript/<part>/<chapter>.md) use two `..` to reach output/figures/:
+![Caption describing the figure.](../../output/figures/part_0_orientation.png){#fig:part_0_orientation width=90%}
+# (A top-level manuscript/*.md file would use a single `..`.)
+
 <!-- alt: One-sentence description of the figure for accessibility. -->
-
-![Caption describing the figure.](../../../output/figures/part_0_orientation.png){#fig:part_0_orientation width=90%}
 ```
-
-A file directly under `docs/manuscript/` uses `../../output/figures/`.
 
 Refer to it in prose with `[@fig:part_0_orientation]`.
 
@@ -82,7 +80,7 @@ See [@fig:part_0_orientation], [@tbl:part_0_orientation_parameters],
 ## Citations
 
 ```markdown
-A single citation [@lee2021systems]; multiple [@kim2020data; @brown2017principles].
+A single citation [@nyquist1932regeneration]; multiple [@shannon1948mathematical; @turing1937computable].
 ```
 
 Every key must resolve in [`references.bib`](references.bib).

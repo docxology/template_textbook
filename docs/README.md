@@ -1,8 +1,8 @@
 # `template_textbook` Documentation
 
-A domain-neutral, modular, **fillable** scaffold for book-length technical
-works. The book's structure is data-driven from a single
-[`docs/manuscript/config.yaml`](manuscript/config.yaml); a tested Python backbone
+An authored book on systems, models, and reproducible research, with a
+separate scaffolding API for future drafts. The book's structure is data-driven from a single
+[`manuscript/config.yaml`](../manuscript/config.yaml); a tested Python backbone
 under [`src/`](../src) scaffolds, validates, and illustrates the manuscript; and
 thin orchestrator [`scripts/`](../scripts) wire everything into the repository's
 reproducible pipeline.
@@ -10,12 +10,6 @@ reproducible pipeline.
 If you are new here, read these in order.
 
 ## Guides
-
-- [Local setup, tests, and pinned renderer](development.md)
-- [Manuscript source index](manuscript/README.md)
-- [Standalone fork guide](standalone.md)
-- [Open work](TODO.md) and [publication snapshots](../rendered/README.md)
-
 
 | Guide | Read it to learn |
 | --- | --- |
@@ -29,7 +23,7 @@ If you are new here, read these in order.
 
 These are the artifacts the guides keep pointing back to:
 
-- [`docs/manuscript/config.yaml`](manuscript/config.yaml) — the book structure
+- [`manuscript/config.yaml`](../manuscript/config.yaml) — the book structure
   (parts, chapters, labs, question banks, appendices, layout, typography).
 - [`src/textbook/`](../src/textbook) — the content engine
   (`constants`, `config`, `toc`, `content`, `models`).
@@ -50,13 +44,15 @@ parameter table `{#tbl:...}`), an inline `` ```mermaid `` diagram, and
 Summary / Key Terms / Further Reading / Practice sections. Cross-references use
 pandoc-crossref syntax (`[@fig:..]`, `[@tbl:..]`, `[@eq:..]`, `[@sec:..]`) —
 never hand-numbered. Citations `[@key]` must resolve in
-[`references.bib`](manuscript/references.bib); glossary links
+[`references.bib`](../manuscript/references.bib); glossary links
 `[**term**](#gl:<anchor>)` must resolve in
-[`glossary.md`](manuscript/glossary.md). The full contract and how to fill it
+[`glossary.md`](../manuscript/glossary.md). The full contract and how to fill it
 live in the [authoring guide](authoring_guide.md).
 
 ## Tooling
 
-Use the [development guide](development.md) to prepare the locked environment,
-connect the external engine for the full suite, and build the manuscript from
-this checkout.
+Use the [parent README's prepared own-runtime commands](../README.md#quick-start)
+for checkout tests and its [standalone recipe](../README.md#standalone-project-commands)
+for an independent export. Do not substitute the Root environment for the
+declared project development dependencies. Figures and diagrams are produced
+by scripts, never by hand; generation is separate from native rendering acceptance.

@@ -2,15 +2,9 @@
 
 Tests for the textbook engine in [`../src/`](../src/). The suite enforces a
 **90% project coverage minimum** (measured coverage and the collected-test total
-live in the monorepo's
-[`docs/_generated/COUNTS.md`](https://github.com/docxology/template/blob/main/docs/_generated/COUNTS.md))
-and follows the repository's **no-mocks policy** — every test uses real data,
-real files, and real computation.
-
-`test_manuscript_integrity.py` and `test_visualization.py` import
-`infrastructure.validation.content` from Template. For a standalone checkout,
-the [testing guide](../docs/testing_guide.md#running-the-suite) explains how to
-use Python 3.14 and put the pinned Template checkout on `PYTHONPATH`.
+live in [`COUNTS.md`](../../../../docs/_generated/COUNTS.md)) and follows the
+repository's **no-mocks policy** — every test uses real data, real files, and
+real computation.
 
 ## Suite map
 
@@ -34,13 +28,13 @@ Determinism is required — fixed seeds, no wall-clock dependence.
 
 ## Running
 
-Follow the [full-suite instructions](../docs/testing_guide.md#running-the-suite)
-and run the [90% coverage gate](../docs/testing_guide.md#coverage-gate).
-For a focused check from the project root, use the locked Python 3.14 environment.
-
 ```bash
-uv run --locked --extra dev --python 3.14 python -m pytest tests/test_models.py -v
-uv run --locked --extra dev --python 3.14 python -m pytest tests/test_content.py::test_validate_chapter_flags_missing_pieces -v
+# full suite with coverage
+uv run --extra dev python -m pytest tests --cov=src --cov-report=term-missing
+
+# a single file or test
+uv run --extra dev python -m pytest tests/test_models.py -v
+uv run --extra dev python -m pytest tests/test_content.py::test_validate_chapter_flags_missing_pieces -v
 ```
 
 ## Integrity & audit gates

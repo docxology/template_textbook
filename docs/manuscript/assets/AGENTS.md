@@ -6,4 +6,4 @@ Static manuscript assets (committed, not generated).
 
 **Contract.** Only small, license-clean static inputs belong here; generated artifacts live under `output/`.
 
-See the project [`AGENTS.md`](../../../AGENTS.md) and [`docs/`](../../) for the full map.
+See the project [`AGENTS.md`](../../AGENTS.md) and [`docs/`](../../docs/) for the full map.

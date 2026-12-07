@@ -1,33 +1,30 @@
 # Testing Guide
 
-The book ships with a real test suite, a coverage gate, and a structural audit.
-Together they guarantee that the computational backbone is correct *and* that the
-manuscript never drifts from its contract — even as you fill thousands of pages.
+The declared tests, coverage and structural audit exercise the computational
+and manuscript contracts. They do not prove arbitrary scientific claims or
+replace content review and native rendering acceptance.
 
 ## Running the suite
 
-All commands use `uv` and assume you are **inside the project directory** — the
-repository root of a standalone mirror, or
-`projects/templates/template_textbook/` inside a monorepo checkout. The `dev`
-extra provides `pytest` and `pytest-cov`.
-
-Two suite modules (`test_manuscript_integrity.py`, `test_visualization.py`)
-import `infrastructure.validation.content`. Follow the
-[development guide](development.md) to expose the pinned Template checkout to
-the full test suite.
+Prepare the project's own declared development environment using the
+[parent README](../README.md#quick-start), including the real matching SDK
+provider. The examples below run from the project directory with that prepared
+environment; an independent export follows the
+[standalone recipe](../README.md#standalone-project-commands), not an ancestor
+checkout or an assumed package-index release.
 
 ```bash
 # Full suite
-uv run --locked --extra dev --python 3.14 python -m pytest
+uv run --extra dev python -m pytest
 
 # A single file
-uv run --locked --extra dev --python 3.14 python -m pytest tests/test_manuscript_integrity.py
+uv run --extra dev python -m pytest tests/test_manuscript_integrity.py
 
 # A single test
-uv run --locked --extra dev --python 3.14 python -m pytest tests/test_models.py::test_logistic_growth_starts_at_initial_and_approaches_capacity -v
+uv run --extra dev python -m pytest tests/test_models.py::test_logistic_growth -v
 
 # With coverage (the gate)
-uv run --locked --extra dev --python 3.14 python -m pytest --cov=src --cov-report=term-missing
+uv run --extra dev python -m pytest --cov=src --cov-report=term-missing
 ```
 
 `pythonpath = ["src"]`, `testpaths`, and the default options live in
@@ -65,7 +62,7 @@ sits comfortably above the floor. Keep new `src/` code covered: a function with 
 test will pull coverage below the floor and fail the gate.
 
 ```bash
-uv run --locked --extra dev --python 3.14 python -m pytest --cov=src --cov-fail-under=90
+uv run --extra dev python -m pytest --cov=src --cov-fail-under=90
 ```
 
 ## Manuscript-integrity tests
@@ -95,18 +92,19 @@ number) fails CI immediately.
 
 [`scripts/audit_textbook_quality.py`](../scripts/audit_textbook_quality.py) is a
 structural gate you can run as CI or before publication. It validates the config,
+A missing chapter or a contract violation fails the audit and blocks passage toward publication.
 checks every declared chapter exists and passes the contract, confirms each
 lab + question file is present, and prints a per-chapter stub-count / word-count
 progress table.
 
-Config validation is intentionally defensive: explicit `units:` takes precedence
-over `parts:`, and unsafe or duplicate manuscript paths fail before the audit
-walks the tree. The default audit is structural and allows the fillable
-exemplar's stubs; `--require-complete` is the separate zero-stub gate.
+Config validation rejects retired `parts:` outright; `units:` is the supported
+structure, not a precedence fallback. Unsafe or duplicate manuscript paths fail
+before traversal. Newly scaffolded drafts may contain declared stubs, while the
+authored canonical book must pass the existing zero-stub `--require-complete` gate.
 
 ```bash
-uv run --locked --extra dev --python 3.14 python scripts/audit_textbook_quality.py
-uv run --locked --extra dev --python 3.14 python scripts/audit_textbook_quality.py --lenient
+uv run python scripts/audit_textbook_quality.py
+uv run python scripts/audit_textbook_quality.py --lenient
 ```
 
 Strict by default; pass `--lenient` only for partial-tree progress checks. Together with
@@ -114,17 +112,4 @@ the integrity tests this is how you grow the book to hundreds of pages and stay
 confident the contract is still green — see the
 [authoring guide](authoring_guide.md).
 
-### Check generated diagrams
-
-After the [locked setup](development.md), audit the existing standalone
-Mermaid files without network access.
-
-```bash
-uv run --offline --no-sync --python 3.14 python scripts/audit_textbook_quality.py --check-generated
-```
-
-The audit matches the [diagram specification](../src/mermaid/diagram_specs.yaml)
-by filename stem under `output/figures/mermaid/`. Each declared name accepts
-a rendered `.png` or a `.mmd` source fallback. A missing name or an extra
-`.png` or `.mmd` name returns status 1. Run the inventory check after the
-[diagram producer](visualization_guide.md#diagrams-srcmermaid).
+Canonical acceptance additionally runs `scripts/audit_textbook_quality.py --require-complete` across chapters, unit introductions, labs, question banks, reference appendices, and front matter. Manuscript integrity tests execute every authored Python block in a fresh subprocess with the project working directory, and verify source files remain unchanged. Real figure regressions distinguish all canonical figures from neutral draft illustrations and check deterministic repeated output.

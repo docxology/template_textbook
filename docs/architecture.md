@@ -10,7 +10,7 @@ coordinate I/O and call tested functions.
 
 ## The single source of truth
 
-[`docs/manuscript/config.yaml`](manuscript/config.yaml) declares the entire book:
+[`manuscript/config.yaml`](../manuscript/config.yaml) declares the entire book:
 its parts, the chapters inside each part (in order), the labs and question banks
 that mirror those chapters, the reference appendices, and the page/typography
 settings. Nothing downstream hard-codes the structure — the table of contents,
@@ -73,7 +73,7 @@ src/textbook/
 
 - [`src/visualization/plots.py`](../src/visualization/plots.py) produces every
   matplotlib figure deterministically: four **worked** figures (driven by
-  `models.py`) plus one **placeholder** per chapter, named `<part_id>_<stem>.png`
+  `models.py`) plus one canonical **model figure** per chapter, named `<part_id>_<stem>.png`
   to match the `![...](../../output/figures/<part_id>_<stem>.png)` path the scaffolded
   chapters already reference.
 - [`src/mermaid/`](../src/mermaid) reads

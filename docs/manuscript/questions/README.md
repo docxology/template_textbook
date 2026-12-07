@@ -12,7 +12,7 @@ recall through application to synthesis.
 - **Backlink:** the first line links the parent chapter with
   `[@sec:<part>_<stem>]`.
 - **Display title** is derived from the parent chapter title by
-  [`src/textbook/toc.py`](../../../src/textbook/toc.py); list only the file name in
+  [`src/textbook/toc.py`](../../src/textbook/toc.py); list only the file name in
   `config.yaml`.
 
 ## Structure of a bank

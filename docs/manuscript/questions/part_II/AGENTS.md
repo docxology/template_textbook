@@ -6,4 +6,4 @@ Question banks for Part II.
 
 **Contract.** One question dir per part; the audit gate checks bank presence as chapters fill.
 
-See the project [`AGENTS.md`](../../../../AGENTS.md) and [`docs/`](../../../) for the full map.
+See the project [`AGENTS.md`](../../../AGENTS.md) and [`docs/`](../../../docs/) for the full map.
