@@ -6,4 +6,4 @@ The book cover image.
 
 **Contract.** Replace with your own cover (same filename) when forking; keep it license-clean.
 
-See the project [`AGENTS.md`](../../../../AGENTS.md) and [`docs/`](../../../) for the full map.
+See the project [`AGENTS.md`](../../../AGENTS.md) and [`docs/`](../../../docs/) for the full map.

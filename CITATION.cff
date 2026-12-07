@@ -6,12 +6,7 @@ authors:
 cff-version: 1.2.0
 date-released: '2026-07-12'
 doi: 10.5281/zenodo.20533125
-keywords:
-  - "open textbook"
-  - "modular manuscript"
-  - "reproducible publishing"
-  - "computational backbone"
-  - "Python"
+keywords: []
 license: CC-BY-4.0
 message: If you use this software, please cite it using the metadata from this file.
 repository-code: https://github.com/docxology/template_textbook

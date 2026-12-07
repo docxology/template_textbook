@@ -4,7 +4,7 @@ This appendix is a **kitchen-sink demonstration**: a working example of every
 content primitive this template supports. Copy any block into a chapter and
 adapt it. Each example is real and renders through the standard pipeline; figures
 are produced deterministically by `src/visualization/` and embedded from
-`../figures/`. <!-- STUB: trim to the subset your book actually uses. -->
+`../figures/`. Each example demonstrates a rendering convention, not a new measurement.
 
 > **How to read this appendix.** Headings group primitives by kind: text, lists,
 > callouts, tables, math, figures, diagrams, code, cross-references, media, and
@@ -22,8 +22,8 @@ subscript, E = mc^2^ with a superscript, and a footnote.[^demo]
 [^demo]: Footnotes collect at the end of the document (or page, in PDF). Use them
 for asides that would interrupt the sentence.
 
-You can hard-break a line with an explicit `<br>` element,<br>
-or separate paragraphs with a blank line. Escape
+You can hard-break a line with a backslash at the line end.\
+The next line begins after that break; separate paragraphs with a blank line. Escape
 literal Markdown with a backslash: \*not italic\*.
 
 ---
@@ -160,30 +160,28 @@ which the preamble loads — but math-mode units are the portable choice.)
 A single figure with caption, label, and alt text, cross-referenced as
 [@fig:gallery_line]:
 
-<!-- alt: Line plot with three sinusoidal curves of increasing frequency. -->
-
 ![A multi-series line plot of three sine waves, produced by
-`visualization.gallery.line_plot`.](../../../output/figures/gallery/gallery_line.png){#fig:gallery_line width=80%}
+`visualization.gallery.line_plot`.](../../output/figures/gallery/gallery_line.png){#fig:gallery_line width=80%}
+
+<!-- alt: Line plot with three sinusoidal curves of increasing frequency. -->
 
 Two figures side by side (Pandoc fenced div; falls back to stacked):
 
 ::: {layout-ncol=2}
-![Bar chart.](../../../output/figures/gallery/gallery_bar.png){#fig:gallery_bar width=48% alt="Vertical bars labeled A through E. D has the highest count and A the lowest."}
+![Bar chart.](../../output/figures/gallery/gallery_bar.png){#fig:gallery_bar width=48%}
 
-![Pie chart.](../../../output/figures/gallery/gallery_pie.png){#fig:gallery_pie width=48% alt="Four labeled slices. Alpha is the largest share, followed by Beta, Gamma, and Delta."}
+![Pie chart.](../../output/figures/gallery/gallery_pie.png){#fig:gallery_pie width=48%}
 :::
 
 A multi-panel composite ([@fig:gallery_multipanel]):
 
-<!-- alt: Four panels show a sine curve, noisy cosine samples, bars for p, q, and r, and a bell-shaped histogram. -->
-
 ![A 2×2 composite: line, scatter, bar, and histogram
-panels.](../../../output/figures/gallery/gallery_multipanel.png){#fig:gallery_multipanel width=85%}
+panels.](../../output/figures/gallery/gallery_multipanel.png){#fig:gallery_multipanel width=85%}
 
 The full plot-type gallery lives in `output/figures/gallery/` and includes:
 line, scatter-with-fit, bar, grouped bar, horizontal bar, histogram, box,
 violin, heatmap, contour, quiver field, step, stacked area, error bars, log-log,
-pie, annotated, and multi-panel. <!-- STUB: embed the ones your chapters use. -->
+pie, annotated, and multi-panel. The chapters use the model curves and instructional error bars; the remaining plots demonstrate alternative presentations.
 
 ---
 
@@ -278,10 +276,10 @@ Cross-references resolve by label: figure [@fig:gallery_line], table
 [@tbl:gallery_alignment], equation [@eq:gallery_logistic], and section
 [@sec:appendix_formalisms]. Never hand-number — Pandoc fills these in.
 
-Citations resolve against `references.bib`: a single source [@smith2020foundations],
-multiple sources [@doe2019methods; @lee2021systems], and an in-text form —
-@garcia2022dynamics showed the effect first. A locator narrows the reference
-[@patel2018models, pp. 12–14].
+Citations resolve against `references.bib`: a single source [@box1976science],
+multiple sources [@sandve2013ten; @nyquist1932regeneration], and an in-text form —
+@lorenz1963deterministic showed the effect first. A locator narrows the reference
+[@may1976simple, pp. 12–14].
 
 ---
 
@@ -289,10 +287,8 @@ multiple sources [@doe2019methods; @lee2021systems], and an in-text form —
 
 Embedded raster image (any PNG/JPG works the same way as a figure):
 
-<!-- alt: A square heatmap with the highest density at the center, fading in every direction toward the edges. -->
-
 ![A generated heatmap embedded as a raster
-image.](../../../output/figures/gallery/gallery_heatmap.png){#fig:gallery_media width=60%}
+image.](../../output/figures/gallery/gallery_heatmap.png){#fig:gallery_media width=60%}
 
 Audio and video embed in HTML targets (PDF shows the caption + link). Syntax:
 
@@ -301,11 +297,10 @@ Audio and video embed in HTML targets (PDF shows the caption + link). Syntax:
 ![Caption for a video.](../assets/media/demo.mp4){width=70%}
 ```
 
-A downloadable data file lives at
-[`assets/data/sample_dataset.csv`](https://github.com/docxology/template_textbook/blob/main/docs/manuscript/assets/data/sample_dataset.csv); its
-contents as a table:
+A downloadable data file lives at `manuscript/assets/data/sample_dataset.csv`; a
+four-row excerpt appears below:
 
-: Sample dataset (mirrors `assets/data/sample_dataset.csv`). {#tbl:gallery_data}
+: Four-row excerpt from `assets/data/sample_dataset.csv`. {#tbl:gallery_data}
 
 | condition      | replicate | measurement | standard_error |
 | -------------- | --------: | ----------: | -------------: |
@@ -316,9 +311,7 @@ contents as a table:
 
 The error-bar figure [@fig:gallery_errorbar] visualises this kind of data:
 
-<!-- alt: Mean measurements rise across six conditions. Vertical bars mark the standard error around each mean. -->
-
-![Means with standard-error bars.](../../../output/figures/gallery/gallery_errorbar.png){#fig:gallery_errorbar width=70%}
+![Means with standard-error bars.](../../output/figures/gallery/gallery_errorbar.png){#fig:gallery_errorbar width=70%}
 
 ---
 
@@ -327,21 +320,21 @@ The error-bar figure [@fig:gallery_errorbar] visualises this kind of data:
 These are the reusable teaching elements chapters draw on.
 
 > **Learning objective.** After this section a reader can identify which Markdown
-> primitive to use for a given purpose. <!-- STUB: make objectives measurable. -->
+> primitive to use for a given purpose. Explain a selected primitive, identify its label, and justify its use in a worked example.
 
 > **Worked example.** Given $r = 0.8$, $K = 100$, $N_0 = 5$, evaluate $N(10)$ via
 > [@eq:gallery_logistic] using `textbook.models.logistic_growth`. The result
-> approaches $K$. <!-- STUB: show the full numeric work. -->
+> approaches $K$. At $t=10$, the denominator is $1+19e^{-8}=1.0063738$, so $N(10)=99.3667$.
 
 > **Try it.** Change $r$ to $1.5$ and predict, then check, how the curve shifts.
-> <!-- STUB: provide the expected answer in the question bank. -->
+> Expected answer: a larger positive rate advances the rise at positive time while preserving the initial value and the limiting capacity.
 
 > **Key terms.** [**model**](#gl:model), [**parameter**](#gl:parameter),
 > [**state**](#gl:state).
 
 > **Summary.** This appendix demonstrated text, lists, callouts, tables, math and
 > units, figures, diagrams, code, cross-references, media, and pedagogy blocks —
-> the complete primitive set. <!-- STUB: keep this in sync as you add primitives. -->
+> the complete primitive set. Check these examples in each selected output format when changing the rendering toolchain.
 
 ---
 

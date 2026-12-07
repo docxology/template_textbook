@@ -2,7 +2,7 @@
 
 Hands-on activities, one per chapter. Each lab bridges a chapter's concepts to a
 concrete, computational exercise using the tested helpers in
-[`src/textbook/models.py`](../../../src/textbook/models.py).
+[`src/textbook/models.py`](../../src/textbook/models.py).
 
 ## Convention
 
@@ -13,7 +13,7 @@ concrete, computational exercise using the tested helpers in
 - **Backlink:** every lab links to its parent chapter with
   `[@sec:<part>_<stem>]` in the Background section.
 - **Display title** is derived from the parent chapter title by
-  [`src/textbook/toc.py`](../../../src/textbook/toc.py); list only the file name in
+  [`src/textbook/toc.py`](../../src/textbook/toc.py); list only the file name in
   `config.yaml`.
 
 ## Structure of a lab

@@ -6,4 +6,4 @@ Small sample datasets used by labs and figures.
 
 **Contract.** Keep datasets small and committed so the book renders without external downloads.
 
-See the project [`AGENTS.md`](../../../../AGENTS.md) and [`docs/`](../../../) for the full map.
+See the project [`AGENTS.md`](../../../AGENTS.md) and [`docs/`](../../../docs/) for the full map.

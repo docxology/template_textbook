@@ -1,17 +1,14 @@
 # AGENTS.md — template_textbook
 
 Agent-facing reference for working inside the **template_textbook** exemplar: a
-modular, fillable book scaffold. Read this before editing anything. For the
+complete authored textbook with a separate draft scaffolding API. Read this before editing anything. For the
 human-facing overview and quick-start commands, see [`README.md`](README.md).
 
-Decision memory and verifier hardening follow the monorepo's
-[`docs/rules/memory_and_decision_records.md`](https://github.com/docxology/template/blob/main/docs/rules/memory_and_decision_records.md):
-use nearby `WHY:` comments only for surprising local choices, keep volatile
-counts generated, and add negative controls for verifier-like gates.
+Decision memory and verifier hardening follow [`docs/rules/memory_and_decision_records.md`](https://github.com/docxology/template/blob/main/docs/rules/memory_and_decision_records.md): use nearby `WHY:` comments only for surprising local choices, keep volatile counts generated, and add negative controls for verifier-like gates.
 
 ## Invariants (do not violate)
 
-1. **`docs/manuscript/config.yaml` is the single source of truth.** Book structure —
+1. **`manuscript/config.yaml` is the single source of truth.** Book structure —
    parts, chapters, labels, directories, the order of analysis scripts, front
    matter, and appendices — lives there and nowhere else. Never hand-number
    chapters, figures, equations, or sections; the TOC and numbering are derived
@@ -39,10 +36,10 @@ counts generated, and add negative controls for verifier-like gates.
    a reference without its definition renders as a dangling `??`.
 
 5. **Citations and glossary links must resolve.** Every `[@key]` must match a key
-   in `docs/manuscript/references.bib` (`smith2020foundations`, `doe2019methods`,
-   `lee2021systems`, `garcia2022dynamics`, `patel2018models`,
-   `nguyen2023synthesis`, `kim2020data`, `brown2017principles`,
-   `wilson2021analysis`, `taylor2019theory`). Glossary links use
+   in `manuscript/references.bib` (`box1976science`, `sandve2013ten`,
+   `nyquist1932regeneration`, `lorenz1963deterministic`, `may1976simple`,
+   `wilkinson2016fair`, `shannon1948mathematical`, `turing1937computable`,
+   `wilson2014best`, `taschuk2017ten`). Glossary links use
    `[**term**](#gl:<anchor>)` with anchors: `system`, `model`, `parameter`,
    `variable`, `equilibrium`, `feedback`, `gradient`, `threshold`, `network`,
    `dynamics`, `emergence`, `regulation`, `boundary`, `state`, `observable`.
@@ -74,35 +71,19 @@ Before claiming a change is done:
       formalism, diagram, summary/terms/reading/practice)?
 - [ ] New figure or diagram? Regenerate with `scripts/generate_figures.py` /
       `scripts/generate_diagrams.py` (deterministic, fixed seed).
-- [ ] Follow the [test setup](docs/testing_guide.md#running-the-suite) for Python
-      3.14 and the pinned Template checkout. The [coverage gate](docs/testing_guide.md#coverage-gate)
-      passes with tests collected and at least 90% coverage.
+- [ ] `uv run python -m pytest <tests/> --cov=<src> --cov-fail-under=90`
+      passes (collected > 0, ≥90%).
 - [ ] `scripts/audit_textbook_quality.py` passes for scaffold structure.
 - [ ] Before describing a fork as filled or complete,
       `scripts/audit_textbook_quality.py --require-complete` passes with zero
       per-section and total stub counts. The default mode intentionally allows
-      stubs in this fillable exemplar.
+      markers in deliberately generated draft fixtures. The canonical book must pass completion mode.
 
-## Frozen vs. fillable
+## Authored content and draft generation
 
-**Frozen — do not modify** (the engine and the structural contract):
+The canonical book is fully authored. Maintain its explanations, mathematics, labs, answers, primary references, and actual model figures together. Engine, schema, and namespace changes require corresponding tests and caller migration. The sole configuration key for the unit structure is `units:`; `parts:` is retired.
 
-- All `.py` under `src/` and `scripts/` — the content engine, models,
-  visualization, Mermaid renderer, and thin orchestrators.
-- `docs/manuscript/config.yaml` — structure is changed by adding entries, but the
-  schema and existing keys are stable; treat it as the contract.
-- `docs/manuscript/references.bib`, `docs/manuscript/glossary.md` — the citation-key and
-  glossary-anchor namespaces other files depend on.
-- `tests/` — especially `test_manuscript_integrity.py`, which encodes the
-  contract.
-
-**Fillable — author here:**
-
-- The prose between stub markers in the chapter files under
-  `docs/manuscript/part_*/`, the labs under `docs/manuscript/labs/`, and the question banks
-  under `docs/manuscript/questions/`. Keep the labelled headings and cross-references;
-  replace the `<!-- STUB -->` / `TODO:` / `TKTK` placeholders with real content.
-- New parts/chapters: add them to `config.yaml`, then scaffold and fill.
+The scaffold API is a separate authoring tool. Test generated draft outlines in temporary directories, preserve their explicit draft markers, and do not replace canonical content with generated outlines. Existing source files are preserved unless the author explicitly selects a destructive overwrite. For canonical acceptance, use `--require-complete` across all configured sections and execute the manuscript's Python examples.
 
 ## Key modules (for orientation)
 
@@ -122,9 +103,7 @@ Before claiming a change is done:
   `gallery.py` + `gallery_specs.yaml`); `src/mermaid/` — diagrams.
 
 For monorepo-wide pipeline semantics, CI job names, and the two-layer
-architecture, see the monorepo
-[`AGENTS.md`](https://github.com/docxology/template/blob/main/AGENTS.md) and
-[`CLAUDE.md`](https://github.com/docxology/template/blob/main/CLAUDE.md).
+architecture, see the root [`AGENTS.md`](https://github.com/docxology/template/blob/main/AGENTS.md).
 
 ## Tracked public exemplar
 
@@ -146,4 +125,5 @@ quick reference commands, and pitfalls.
 
 ## Publishing
 
-- Monorepo only: [Publishing guide](https://github.com/docxology/template/blob/main/docs/guides/publishing-guide.md) · [Publishing module reference](https://github.com/docxology/template/blob/main/infrastructure/publishing/README.md) · [Zenodo DOI strategy](https://github.com/docxology/template/blob/main/docs/guides/zenodo-doi-strategy.md) · [Archival targets](https://github.com/docxology/template/blob/main/docs/maintenance/archival-targets.md)
+- Forward backlog: [`TODO.md`](TODO.md) · standalone fork/publish guide: [`STANDALONE.md`](STANDALONE.md) · docs index: [`docs/README.md`](docs/README.md)
+- [Publishing guide](https://github.com/docxology/template/blob/main/docs/guides/publishing-guide.md) · [Publishing module reference](https://github.com/docxology/template/blob/main/infrastructure/publishing/README.md) · [Zenodo DOI strategy](https://github.com/docxology/template/blob/main/docs/guides/zenodo-doi-strategy.md) · [Archival targets](https://github.com/docxology/template/blob/main/docs/maintenance/archival-targets.md)

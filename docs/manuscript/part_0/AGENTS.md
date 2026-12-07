@@ -8,7 +8,7 @@ identical book-wide; only the labels and filenames differ per part. The
 structural requirements are enforced by `src/textbook/constants.py`
 (`REQUIRED_SECTION_HEADINGS`, `REQUIRED_TOKENS`, `STUB_MARKERS`) and checked by
 `validate_chapter` plus `tests/test_manuscript_integrity.py`. Do not edit the
-frozen engine; author the markdown to satisfy it.
+tested engine; update its tests and callers when changing the contract.
 
 ## Every chapter in this part must contain
 
@@ -40,7 +40,7 @@ the stub markers the quality gate counts and must reach zero in a filled chapter
 
 **Figure filename convention:** every per-chapter figure is named
 `<part>_<stem>.png` — here `part_0_<stem>.png` — produced by
-[`scripts/generate_figures.py`](../../../scripts/generate_figures.py) into the
+[`scripts/generate_figures.py`](../../scripts/generate_figures.py) into the
 project figures output. The crossref label `{#fig:part_0_<stem>}` must match the
 generated filename's stem so the reference resolves.
 
@@ -50,10 +50,10 @@ generated filename's stem so the reference resolves.
   `[@eq:...]`, `[@sec:...]`. Never hand-number a figure, table, equation, or
   section.
 - **Citations** use `[@key]` and must resolve in
-  [`../references.bib`](../references.bib). Available keys: `smith2020foundations`,
-  `doe2019methods`, `lee2021systems`, `garcia2022dynamics`, `patel2018models`,
-  `nguyen2023synthesis`, `kim2020data`, `brown2017principles`,
-  `wilson2021analysis`, `taylor2019theory`.
+  [`../references.bib`](../references.bib). Available keys: `box1976science`,
+  `sandve2013ten`, `nyquist1932regeneration`, `lorenz1963deterministic`, `may1976simple`,
+  `wilkinson2016fair`, `shannon1948mathematical`, `turing1937computable`,
+  `wilson2014best`, `taschuk2017ten`.
 - **Glossary links** use `[**term**](#gl:<anchor>)`. Valid anchors: `system`,
   `model`, `parameter`, `variable`, `equilibrium`, `feedback`, `gradient`,
   `threshold`, `network`, `dynamics`, `emergence`, `regulation`, `boundary`,
@@ -68,9 +68,9 @@ generated filename's stem so the reference resolves.
 - Use **uv**, never pip/npm.
 - Tests: `uv run --extra dev python -m pytest`.
 - Generate figures/diagrams via the thin orchestrators in
-  [`../../scripts/`](../../../scripts/); do not put computation in scripts.
+  [`../../scripts/`](../../scripts/); do not put computation in scripts.
 - Run the chapter gate with
-  [`scripts/audit_textbook_quality.py`](../../../scripts/audit_textbook_quality.py).
+  [`scripts/audit_textbook_quality.py`](../../scripts/audit_textbook_quality.py).
 
 See also: this part's [README](README.md), the repo-wide
 [Authoring Guide](../appendices/appendix_authoring_guide.md), and the

@@ -3,13 +3,12 @@
 from __future__ import annotations
 
 import os
-import shutil
 import subprocess
 from pathlib import Path
 
 import pytest
 
-from mermaid import diagrams, renderer
+from mermaid import diagrams
 from mermaid.renderer import MermaidRenderer, RenderResult, _resolve_mmdc, _run_mmdc, mmdc_available
 
 
@@ -167,13 +166,24 @@ def test_mmdc_available_returns_bool():
     assert isinstance(mmdc_available(), bool)
 
 
-def test_mmdc_resolution_accepts_repository_local_install():
-    """Resolve the CLI from PATH or the nearest enclosing Node install."""
-    local_candidates = (
-        parent / "node_modules" / ".bin" / "mmdc" for parent in Path(renderer.__file__).resolve().parents
-    )
-    local_mmdc = next((str(candidate) for candidate in local_candidates if candidate.exists()), None)
-    assert _resolve_mmdc() == (shutil.which("mmdc") or local_mmdc)
+def test_mmdc_resolution_accepts_repository_local_install(tmp_path: Path):
+    """A walk-up local ``node_modules/.bin/mmdc`` wins over any PATH binary."""
+    start = tmp_path / "src" / "mermaid" / "renderer.py"
+    start.parent.mkdir(parents=True)
+    start.write_text("# resolution start\n", encoding="utf-8")
+    local_bin = tmp_path / "node_modules" / ".bin"
+    local_bin.mkdir(parents=True)
+    local_mmdc = local_bin / "mmdc"
+    local_mmdc.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
+    local_mmdc.chmod(0o755)
+    assert _resolve_mmdc(start) == str(local_mmdc)
+
+
+def test_mmdc_resolution_without_local_install_is_optional():
+    """Live checkout resolution may be missing; a present path must be a file."""
+    resolved = _resolve_mmdc()
+    if resolved is not None:
+        assert Path(resolved).is_file()
 
 
 def test_build_flowchart_defaults():
