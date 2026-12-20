@@ -48,11 +48,13 @@ absolute paths, malformed mappings, and duplicate source paths are rejected by
 
 ## The per-chapter contract
 
-Every chapter must carry the elements below. They are enforced by
-[`textbook.content.validate_chapter`](../src/textbook/content.py) against the
-literal tokens and headings in
-[`src/textbook/constants.py`](../src/textbook/constants.py), so this list is the
-contract, not a summary of it.
+Authors should include the elements below.
+[`textbook.content.validate_chapter`](../src/textbook/content.py) checks for an
+H1, required tokens and headings from
+[`src/textbook/constants.py`](../src/textbook/constants.py), citations, glossary
+links, and relevant figure paths. It checks for a section-label token and an H1
+separately. During review, confirm that the label belongs to the H1 and that
+the figure's alternative text describes the image meaningfully.
 
 - **Labelled H1** — `# <Title> {#sec:<part_id>_<stem>}`.
 - **At least one figure** — `{#fig:...}` with descriptive alt text (an `<!-- alt: ... -->`
@@ -93,8 +95,9 @@ Always reference, never number, in prose:
 | Table | `[@tbl:...]` | "Table 2" |
 | Equation | `[@eq:...]` | "Equation 3" |
 
-If you hand-number, the rendered book will show dangling `??` once numbers
-shift; the cross-ref keeps prose correct as the book grows.
+A hard-coded number remains literal and can become stale when the book
+changes. Use cross-references to follow numbering changes and check the rendered
+book for unresolved references.
 
 ## Citations and glossary
 
