@@ -54,8 +54,10 @@ The helper applies the new project name and writes `.template-export.json`.
 
 ## Required Post-Fork Edits
 
-- Update `docs/manuscript/config.yaml`, `domain_profile.yaml`, `experiment_plan.yaml`,
-  `CITATION.cff`, `.zenodo.json`, `codemeta.json`, and `pyproject.toml`.
+- Update `manuscript/config.yaml` in the copied Template exemplar. This
+  standalone repository tracks its configuration at `docs/manuscript/config.yaml`.
+- Update `domain_profile.yaml`, `experiment_plan.yaml`, `CITATION.cff`,
+  `.zenodo.json`, `codemeta.json`, and `pyproject.toml`.
 - Replace title, author, units/chapters, glossary, bibliography, cover assets,
   and chapter prose as the book becomes real.
 - Keep `<!-- STUB -->`, `TODO`, and `TKTK` markers visible until domain content
