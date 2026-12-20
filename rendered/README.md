@@ -10,8 +10,9 @@ for fresh working outputs.
 The [publication ledger](build-snapshot/data/publication_ledger.json) records the
 release fields supplied to the historical Template workflow. The producer sets
 `pairing_valid` by checking for a DOI, a GitHub release URL, a PDF digest field,
-and a derivable Zenodo record URL. The check uses the recorded strings.
-Provider readback and PDF byte verification require separate evidence.
+and a derivable Zenodo record URL. When the ledger supplies a Zenodo record URL,
+it must match the URL derived from the DOI. Provider readback and PDF byte
+verification require separate evidence.
 [Historical Template pairing check](https://github.com/docxology/template/blob/7cad4f94c1fb3f59b720bc07008a4d15cca8245f/infrastructure/publishing/release_pairing.py#L33-L73)
 
 The v0.1.1 ledger entry sets the sandbox and dry-run flags alongside the
