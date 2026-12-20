@@ -24,6 +24,18 @@ current `book.version` and `publication.intended_version` in
 identifies the release series, and the deposited version DOI identifies
 the 0.1.2 deposit.
 
+The [retained upload receipt](../rendered/build-snapshot/release/upload_receipts.json)
+records a successful Netlify upload on June 30, 2026. On December 20, 2026,
+the recorded deployment returned HTTP 404 for both its root and
+`/index.html`, with no redirects. A replacement deployment remains unverified.
+
+The 0.1.2 release PDF is listed separately in the
+[Zenodo deposit](https://zenodo.org/records/20932112) and the
+[GitHub release](https://github.com/docxology/template_textbook/releases/tag/v0.1.2).
+For an HTML reader, use the [retained copy](../rendered/template_textbook.html)
+in the repository. The [rendered archive guide](../rendered/README.md)
+lists the other retained formats.
+
 ## Purpose
 
 `template_textbook` contains an authored, twelve-chapter canonical book.
