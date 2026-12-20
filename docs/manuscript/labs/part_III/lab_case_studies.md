@@ -2,7 +2,7 @@
 
 <!-- chapter-metadata-badge -->
 > Lab · 75 min · Materials: the project installed (`uv sync`),
-> [sample dataset](../../assets/data/sample_dataset.csv)
+> [sample dataset](https://github.com/docxology/template_textbook/blob/f19f7ad8b191ca5b20ce60e7b2718d325da54bcf/docs/manuscript/assets/data/sample_dataset.csv)
 
 ## Objectives
 
