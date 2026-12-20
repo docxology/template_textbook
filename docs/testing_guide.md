@@ -21,7 +21,7 @@ uv run --extra dev python -m pytest
 uv run --extra dev python -m pytest tests/test_manuscript_integrity.py
 
 # A single test
-uv run --extra dev python -m pytest tests/test_models.py::test_logistic_growth -v
+uv run --extra dev python -m pytest tests/test_models.py::test_logistic_growth_starts_at_initial_and_approaches_capacity -v
 
 # With coverage (the gate)
 uv run --extra dev python -m pytest --cov=src --cov-report=term-missing
