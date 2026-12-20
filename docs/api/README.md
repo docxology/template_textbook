@@ -2,7 +2,7 @@
 
 The project exposes a Python authoring library and checkout commands for
 building and inspecting a textbook draft. Use the prepared project
-environment described in the [standalone guide](../../STANDALONE.md).
+environment described in the [standalone project commands](../../README.md#standalone-project-commands).
 The public checkout stores its source manuscript in
 [`docs/manuscript/`](../manuscript/). The checkout commands and project audit
 expect a project-local `manuscript` path. In a disposable exported checkout,
@@ -38,10 +38,15 @@ require_complete=False)` reads the project's `manuscript/` tree and returns an
 Completion mode requires declared sections and companions and rejects draft
 markers. [Audit source](../../src/textbook/audit.py)
 
-Run these commands from the prepared project root.
+Run the scaffold command in a prepared, disposable draft checkout.
 
 ```sh
 .venv/bin/python scripts/scaffold_chapter.py --part part_I
+```
+
+Run the completion audit for the canonical book or after replacing draft markers.
+
+```sh
 .venv/bin/python scripts/audit_textbook_quality.py --require-complete
 ```
 

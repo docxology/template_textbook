@@ -36,4 +36,4 @@ Published on Zenodo (concept DOI `10.5281/zenodo.20533125`).
 ## See also
 
 - [`../AGENTS.md`](../AGENTS.md) — project map + promotion checklist
-- [Template infrastructure](https://github.com/docxology/template/tree/87704feae0a4490ef7dad9c931d268e8c30273c2/infrastructure) — Layer-1 engine the scripts call
+- [Template infrastructure at the export source revision](https://github.com/docxology/template/tree/5f6566160ed5787b91a20fab984d31ce1366a8ee/infrastructure) — shared engine source recorded by the [export manifest](../.template-export.json)
