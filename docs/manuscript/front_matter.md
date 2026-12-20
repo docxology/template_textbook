@@ -11,11 +11,12 @@ header-includes:
 ## About this book
 
 *The Template Textbook* is an authored introduction to systems, models and
-reproducible research. Its chapters combine a question, a mathematical formalism,
-a deterministic figure, a worked computation and paired practice. Every
-instructional example declares its assumptions. The book's structure is read
-from `manuscript/config.yaml`; chapter numbering and cross-references are derived
-at render time rather than maintained as duplicated prose.
+reproducible research. Its chapters pair worked mathematical examples and
+figures with lab and practice material. Read each worked example with its
+stated inputs and model assumptions. The canonical structure is declared in
+`docs/manuscript/config.yaml`. Some standalone commands use a temporary
+root `manuscript` alias for that directory. The build derives chapter
+numbering and resolves cross-references.
 
 ## Reading and computation
 
@@ -26,11 +27,11 @@ worked examples in a fresh interpreter to avoid hidden state from an earlier
 calculation. Preserve the original input and record a changed-input experiment
 as a new comparison.
 
-The canonical manuscript is complete at the declared content boundary. It also
-contains an authoring appendix because the underlying engine can scaffold other
-books. Draft scaffolding is a separate workflow: it must not replace canonical
-chapters during an ordinary build. The strict audit and manuscript tests keep
-that distinction visible.
+The canonical manuscript contains authored content for all twelve configured
+chapters and their associated labs and practice questions. The completeness
+audit checks the configured sections for structure and draft markers. The
+authoring appendix describes a separate workflow for scaffolding draft
+sections in another book.
 
 ## Evidence and scope
 
@@ -41,14 +42,15 @@ than new empirical findings. An exact synthetic answer checks a computation;
 an observation plan and independent data are needed to evaluate a real system.
 
 Source files and generated figures support inspection and reuse. A test receipt
-is local evidence for the revision that produced it. Previously published PDFs,
-DOIs and artifact URLs retain their historical version meanings, and an intended
-release does not become published through editing this manuscript.
+reports checks on the revision that produced it. The current manuscript
+configuration names intended version 0.2.0 and records 0.1.2 as the last
+published version. The recorded release artifacts and version DOI refer to
+0.1.2. The concept DOI identifies the release series.
 
 ## Licensing
 
 Book content uses the configured Creative Commons Attribution 4.0 license; the
 computational code uses the configured Apache-2.0 license. Consult the repository
-license files for the governing text. Bibliography entries identify verified
-primary publications; they are not placeholders or invented reading suggestions.
-No ISBN or new publication identifier is asserted here.
+license files for the governing text. The bibliography identifies works used
+by the manuscript, and the manuscript tests check that citation keys resolve
+against it.
