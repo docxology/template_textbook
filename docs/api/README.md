@@ -15,7 +15,7 @@ from the checkout source, add `src` to the prepared interpreter's module path.
 | --- | --- |
 | `textbook.config.load_config(path=None)` | Reads a YAML mapping from a file or an existing manuscript directory containing `config.yaml`. Raises `FileNotFoundError` for a missing file and `ValueError` for a nonmapping root or the retired `parts` key. To inspect a public checkout without the command alias, pass `Path("docs/manuscript/config.yaml")` explicitly. |
 | `textbook.config.validate_config(config)` | Returns a list of structural diagnostics. Check this before using the configured paths. The `units` list is the source of book order. |
-| `textbook.config.iter_chapters(config, include_disabled=False)` | Returns ordered `ChapterRef` records. Disabled chapters are skipped unless requested. |
+| `textbook.config.iter_chapters(config, *, include_disabled=False)` | Returns ordered `ChapterRef` records. Disabled chapters are skipped unless requested. |
 | `textbook.config.iter_unit_intros(config)` | Returns records for declared unit introductions. |
 | `textbook.toc.build_toc(config)` | Builds an ordered list of `TocEntry` records from the enabled chapters. |
 | `textbook.toc.chapter_number(config, part_id, file)` | Returns the numbered position of the named chapter. Raises `KeyError` when the chapter is absent from the table of contents. |
@@ -32,7 +32,7 @@ return Markdown strings. Writing those strings belongs to the caller. The
 content validators return lists of diagnostics for a chapter or introduction.
 Draft markers are part of scaffold output. [Source](../../src/textbook/content.py)
 
-`textbook.audit.run_manuscript_audit(project_dir, config, require_present=True,
+`textbook.audit.run_manuscript_audit(project_dir, config, *, require_present=True,
 require_complete=False)` reads the project's `manuscript/` tree and returns an
 `AuditReport` with table rows, word and stub totals, and detected problems.
 Completion mode requires declared sections and companions and rejects draft
