@@ -2,7 +2,7 @@
 
 <!-- chapter-metadata-badge -->
 > Lab · 75 min · Materials: the project installed (`uv sync`),
-> `assets/data/sample_dataset.csv`
+> [sample dataset](https://github.com/docxology/template_textbook/blob/f19f7ad8b191ca5b20ce60e7b2718d325da54bcf/docs/manuscript/assets/data/sample_dataset.csv)
 
 ## Objectives
 
@@ -18,14 +18,15 @@ chapter's numbers (group means $2.20$, $3.50$, $4.95$; fitted slope $\approx
 
 ## Procedure
 
-1. Read `assets/data/sample_dataset.csv` into three groups (control, low, high).
-2. Compute each group's mean and the overall summary with
-   `textbook.models.descriptive_statistics`.
+1. From the project root, read `docs/manuscript/assets/data/sample_dataset.csv`
+   into three groups (control, low, high).
+2. Compute each group's mean with NumPy and summarise all six pooled
+   observations with `textbook.models.descriptive_statistics`.
 3. Encode dose as $0, 1, 2$ and fit a line with `textbook.models.linear_fit`.
    Confirm slope $\approx 1.375$, intercept $\approx 2.175$, $R^2 \approx 0.999$.
-4. Add a hypothetical fourth condition (dose `3`) with a *saturating* response —
-   use the fixture value `5.3` rather than the line's `6.3` prediction — refit,
-   and compare the new slope and $R^2$.
+4. Add a hypothetical fourth condition at dose `3`. Use the invented teaching
+   response `5.3`, below the line's `6.3` prediction. Refit and compare the new
+   slope and $R^2$.
 
 ## Analysis
 
@@ -40,7 +41,8 @@ import csv
 import numpy as np
 from textbook import models
 
-rows = list(csv.DictReader(open("manuscript/assets/data/sample_dataset.csv")))
+with open("docs/manuscript/assets/data/sample_dataset.csv", encoding="utf-8") as source:
+    rows = list(csv.DictReader(source))
 groups: dict[str, list[float]] = {}
 for r in rows:
     groups.setdefault(r["condition"], []).append(float(r["measurement"]))

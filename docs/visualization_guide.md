@@ -1,8 +1,9 @@
 # Visualization Guide
 
-All figures and diagrams are generated **deterministically** from `src/` — never
-edited by hand and never committed. Re-running the generators reproduces
-byte-stable artifacts, which keeps renders reproducible and tests honest.
+Figure and diagram generators write current build assets under `output/`.
+Regenerate those files from their source and keep routine output out of Git.
+The tracked cover is a manuscript input. The [retained build snapshot](../rendered/README.md)
+records a separate historical output.
 
 ## Figures: `src/visualization`
 
@@ -25,7 +26,7 @@ helpers [`src/visualization/_scaffold.py`](../src/visualization/_scaffold.py)
 deterministic.
 
 The committed cover image
-[`manuscript/assets/cover/template_textbook_cover.png`](../manuscript/assets/cover/template_textbook_cover.png)
+[`docs/manuscript/assets/cover/template_textbook_cover.png`](manuscript/assets/cover/template_textbook_cover.png)
 is itself a deterministic, tested artifact: regenerate it by calling
 `cover_art(output_dir)` from [`src/visualization/plots.py`](../src/visualization/plots.py)
 (byte-stable nested modular blocks), then copy the result over the tracked asset.
@@ -40,9 +41,9 @@ image path the scaffolded chapter already references:
 ![Overview schematic …](../../output/figures/part_0_orientation.png){#fig:part_0_orientation width=90%}
 ```
 
-Because the filename is derived from the same `ChapterRef` the manuscript uses,
-a newly scaffolded chapter's figure path resolves the moment you run the
-generator — no manual wiring.
+The figure stem comes from the same `ChapterRef` as the manuscript. For the
+standalone layout, use the [temporary output link](development.md) in the
+render recipe so these relative image paths resolve from `docs/manuscript/`.
 
 ### Generating figures
 
@@ -99,9 +100,9 @@ To replace a chapter's generated placeholder with a real, data-driven figure:
 5. **Run the visualization tests** (see the [testing guide](testing_guide.md)):
    `uv run --extra dev python -m pytest tests/test_visualization.py`.
 
-Keep figures deterministic: fixed seeds, fixed sizes via `new_figure`, no
-timestamps or randomised colours. The same input must always produce the same
-PNG.
+Keep figure inputs fixed: use fixed seeds, fixed sizes via `new_figure`, and
+no timestamps or randomised colours. Test repeated output in the same locked
+rendering environment.
 
 ## Rendering Mermaid diagrams to images (PDF/HTML)
 
@@ -121,12 +122,11 @@ needs a Chrome/Chromium binary. Two ways to point it at one:
    }
    ```
 
-Without a reachable browser, diagrams degrade gracefully to fenced code blocks in
-the output and `src/mermaid` writes `.mmd` source instead of PNG — the build
-never hard-fails. With it, the combined PDF embeds the rendered diagrams (verified:
-18 inline diagrams render into the book — one per chapter across the 12
-chapters in `manuscript/part_0/` through `manuscript/part_III/`, one in
-`appendix_authoring_guide.md`, and five in `appendix_format_gallery.md`).
+When the browser is unavailable, the inline renderer can retain source text
+and the standalone generator can retain `.mmd` without a PNG. The canonical
+manuscript includes 17 inline Mermaid blocks: one in each of the 12 chapters
+and five in the format gallery. This is a source count. Confirm image rendering and embedding in the selected output
+before claiming that the diagrams rendered graphically.
 
 For the verified local macOS rendering environment, the installed Mermaid CLI can use the existing Chrome without a browser download:
 
