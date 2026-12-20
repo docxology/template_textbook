@@ -79,8 +79,16 @@ The scaffold command leaves existing chapters, labs, and question banks in
 place. The audit checks the [standalone diagram inventory](testing_guide.md#check-generated-diagrams)
 and accepts the exemplar's marked stubs. A filled fork
 can use `scripts/audit_textbook_quality.py --require-complete` to require zero
-reported stubs. The modelling script writes `output/data/worked_model_summary.json`.
-Figures and diagrams go to `output/figures/`.
+reported stubs. Figures and diagrams go to `output/figures/`.
+
+`scripts/analysis.py` writes `output/data/worked_model_summary.json`. It reads
+`manuscript/assets/data/sample_dataset.csv` through the temporary root
+`manuscript` alias created above. The tracked CSV lives under
+`docs/manuscript/assets/data/`. The script delegates the summary to
+[`textbook.analysis`](../src/textbook/analysis.py), which constructs example
+grids, calculates group means and applies the fitted line at an extrapolation
+point. It calls [`textbook.models`](../src/textbook/models.py) for reusable
+model and statistics functions.
 
 Native commands and Stage 04 use the temporary root `manuscript` alias.
 Stage 03 selects `docs/manuscript/` while that alias is absent. The temporary
