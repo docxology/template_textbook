@@ -40,6 +40,8 @@ uv run --extra dev python -m pytest --cov=src --cov-report=term-missing
 | [`test_models.py`](../tests/test_models.py) | The worked formalisms (logistic growth, saturating response, decay, half-life, linear fit, stats, normalization). |
 | [`test_analysis.py`](../tests/test_analysis.py) | `textbook.analysis.build_worked_model_summary` (deterministic worked-model JSON). |
 | [`test_audit.py`](../tests/test_audit.py) | `textbook.audit.run_manuscript_audit` (structural gate, `--require-complete` CLI). |
+| [`test_audit_extra.py`](../tests/test_audit_extra.py) | Missing and additional manuscript sections, orphan paths, and completeness cases. |
+| [`conftest.py`](../tests/conftest.py) | Headless Matplotlib setup, declared development SDK validation, and project import paths. |
 | [`test_contracts.py`](../tests/test_contracts.py) | Config-shape parity vs. `config.yaml.example`, numeric-facts registry, diagram inventory, deterministic cover art. |
 | [`test_gallery.py`](../tests/test_gallery.py) | Format-gallery specs loading and deterministic rendering. |
 | [`test_visualization.py`](../tests/test_visualization.py) | Deterministic figure generation and the `<part_id>_<stem>.png` filename contract. |
@@ -49,17 +51,14 @@ uv run --extra dev python -m pytest --cov=src --cov-report=term-missing
 
 ## No-mocks policy
 
-There are **no** `MagicMock`, `mocker.patch`, or `unittest.mock` calls anywhere.
-Every test uses real data and real computation: real temp files via `tmp_path`,
-real numbers fed to `models.py`, real figures written to disk. This is a hard
-repository-wide rule — if you add a test, exercise the real function.
+The project requires real fixtures and computation. Use temporary files,
+deterministic inputs, and generated artifacts to exercise the actual function.
 
 ## Coverage gate
 
-Project code targets **90% coverage** (`fail_under = 90` in
-[`pyproject.toml`](../pyproject.toml), `source = ["src"]`). The current backbone
-sits comfortably above the floor. Keep new `src/` code covered: a function with no
-test will pull coverage below the floor and fail the gate.
+Project code must meet **90% branch-inclusive coverage**. The source scope,
+exclusions, and threshold are defined in [`pyproject.toml`](../pyproject.toml).
+Confirm that the run collected tests and met the coverage threshold.
 
 ```bash
 uv run --extra dev python -m pytest --cov=src --cov-fail-under=90
@@ -84,18 +83,16 @@ manuscript:
 - `test_chapters_only_link_defined_glossary_anchors` — no chapter links an
   undefined `#gl:` anchor.
 
-These run with the rest of the suite, so adding a chapter that breaks the
-contract (a missing `Summary`, an undefined citation, a hand-typed figure
-number) fails CI immediately.
+The suite includes these checks. A violation of an asserted requirement fails
+the corresponding test.
 
 ## The quality / progress gate
 
 [`scripts/audit_textbook_quality.py`](../scripts/audit_textbook_quality.py) is a
-structural gate you can run as CI or before publication. It validates the config,
-A missing chapter or a contract violation fails the audit and blocks passage toward publication.
-checks every declared chapter exists and passes the contract, confirms each
-lab + question file is present, and prints a per-chapter stub-count / word-count
-progress table.
+structural check for local development or publication. It validates the config,
+checks declared chapters and companion files, and reports per-section word and
+stub counts. In the default mode, a missing declared file or structural
+violation causes the command to exit with status 1.
 
 Config validation rejects retired `parts:` outright; `units:` is the supported
 structure, not a precedence fallback. Unsafe or duplicate manuscript paths fail
