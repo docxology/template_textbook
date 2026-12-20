@@ -16,16 +16,26 @@ Additional locations are config-declared publication evidence; the central index
 
 <!-- END:PUBLICATION_INDEX -->
 
+The generated publication block describes the recorded **0.1.2** release,
+including its historical version label and distribution locations. The
+current `book.version` and `publication.intended_version` in
+[`docs/manuscript/config.yaml`](manuscript/config.yaml) are **0.2.0**.
+`publication.last_published_version` remains **0.1.2**. The concept DOI
+identifies the release series, and the deposited version DOI identifies
+the 0.1.2 deposit.
+
 ## Purpose
 
-`template_textbook` is the modular, fillable book scaffold exemplar: a
-book-length manuscript structure, generated chapter/lab/question surfaces,
-deterministic figures, Mermaid diagrams, and structural integrity tests.
+`template_textbook` contains an authored, twelve-chapter canonical book.
+It also supplies a reusable structure, chapter, lab and question generators,
+figures, Mermaid diagrams, and structural integrity tests for a separate
+technical book.
 
 ## Copy This When
 
-Use it for a new technical book where the author wants a scalable scaffold
-rather than a finished domain manuscript.
+Use the Template exemplar as a starting point for a new book. A copied
+project starts with the exemplar's content. Scaffold new or replacement
+sections as drafts while building the fork's manuscript.
 
 ## Clean Copy Command
 
@@ -44,8 +54,10 @@ The helper applies the new project name and writes `.template-export.json`.
 
 ## Required Post-Fork Edits
 
-- Update `docs/manuscript/config.yaml`, `domain_profile.yaml`, `experiment_plan.yaml`,
-  `CITATION.cff`, `.zenodo.json`, `codemeta.json`, and `pyproject.toml`.
+- Update `manuscript/config.yaml` in the copied Template exemplar. This
+  standalone repository tracks its configuration at `docs/manuscript/config.yaml`.
+- Update `domain_profile.yaml`, `experiment_plan.yaml`, `CITATION.cff`,
+  `.zenodo.json`, `codemeta.json`, and `pyproject.toml`.
 - Replace title, author, units/chapters, glossary, bibliography, cover assets,
   and chapter prose as the book becomes real.
 - Keep `<!-- STUB -->`, `TODO`, and `TKTK` markers visible until domain content
@@ -57,7 +69,8 @@ Use the [development guide](development.md) for the pinned renderer and the
 full test suite, including the shared manuscript and figure validators. The
 scaffold and analysis commands run in this repository's locked environment.
 
-## What Not To Claim
+## Assessing a fork's manuscript
 
-Do not claim the scaffold is a completed textbook. The stub markers are part of
-the honest contract and should remain until replaced by reviewed content.
+Keep stub markers in a draft until reviewed content replaces them. Verify the
+fork's configured manuscript independently with the completeness audit and
+rendering checks in the development guide.
