@@ -41,7 +41,7 @@ uv run --extra dev python -m pytest --cov=src --cov-report=term-missing
 | [`test_analysis.py`](../tests/test_analysis.py) | `textbook.analysis.build_worked_model_summary` (deterministic worked-model JSON). |
 | [`test_audit.py`](../tests/test_audit.py) | `textbook.audit.run_manuscript_audit` (structural gate, `--require-complete` CLI). |
 | [`test_audit_extra.py`](../tests/test_audit_extra.py) | Missing and additional manuscript sections, orphan paths, and completeness cases. |
-| [`conftest.py`](../tests/conftest.py) | Shared fixtures and development SDK setup used by the test suite. |
+| [`conftest.py`](../tests/conftest.py) | Headless Matplotlib setup, declared development SDK validation, and project import paths. |
 | [`test_contracts.py`](../tests/test_contracts.py) | Config-shape parity vs. `config.yaml.example`, numeric-facts registry, diagram inventory, deterministic cover art. |
 | [`test_gallery.py`](../tests/test_gallery.py) | Format-gallery specs loading and deterministic rendering. |
 | [`test_visualization.py`](../tests/test_visualization.py) | Deterministic figure generation and the `<part_id>_<stem>.png` filename contract. |
