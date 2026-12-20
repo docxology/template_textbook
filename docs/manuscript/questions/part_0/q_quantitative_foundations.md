@@ -5,9 +5,12 @@ for numeric questions retain units and the model assumption that licenses the ca
 
 ## Recall
 
-1. Why must a rate include a time unit?
+1. How do the units of a state-change rate differ from the units of an
+   exponential growth or decay coefficient?
 
-   *(Answer: Its value depends on the time scale, and rate multiplied by time must have the state quantity units.)*
+   *(Answer: A state-change rate has state units per unit time. Multiplying it
+   by a time interval gives state units. An exponential coefficient has units
+   of inverse time, so the coefficient times time is dimensionless.)*
 
 2. Which variance convention does descriptive_statistics use?
 
