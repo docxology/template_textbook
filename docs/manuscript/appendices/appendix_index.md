@@ -3,7 +3,10 @@
 <!-- chapter-metadata-badge -->
 > Reference appendix · Curated section index.
 
-This authored index points to sections rather than page numbers, so its links remain useful in PDF, HTML, and EPUB. It is a navigation aid, not the output of an indexing service. Definitions appear in [@sec:glossary]; the entries below identify the main explanations and worked uses.
+This authored index uses section numbers. PDF and HTML link those numbers to
+the corresponding sections. EPUB presents the numbers as text. Definitions
+appear in [@sec:glossary]; the entries below identify the main explanations
+and worked uses.
 
 - **Boundary** — choosing a system and its environment: [@sec:part_0_orientation]; scope of inference: [@sec:part_III_frontiers].
 - **Dynamics** — rate laws, ratios, and half-lives: [@sec:part_II_dynamics_and_change].

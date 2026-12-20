@@ -67,19 +67,20 @@ uv run --extra dev python -m pytest --cov=src --cov-fail-under=90
 ## Manuscript-integrity tests
 
 [`tests/test_manuscript_integrity.py`](../tests/test_manuscript_integrity.py)
-turns the authoring contract into executable assertions against the live
-manuscript:
+checks the live manuscript. The chapter-specific tests below iterate over
+enabled chapters in the configuration.
 
 - `test_config_is_valid` — `config.yaml` passes `validate_config`.
-- `test_all_chapters_exist_and_validate` — every declared chapter file exists and
-  satisfies `validate_chapter` (all required headings + tokens present).
+- `test_all_chapters_exist_and_validate` — each enabled chapter file exists and
+  satisfies `validate_chapter`, including its heading and token checks.
 - `test_every_chapter_has_lab_and_questions` — each chapter has its matching
   `lab_<stem>.md` and `q_<stem>.md`.
 - `test_references_define_every_contract_key` — `references.bib` defines every key
   in `CITATION_KEYS`.
 - `test_glossary_defines_every_contract_anchor` — `glossary.md` defines every
   anchor in `GLOSSARY_ANCHORS`.
-- `test_chapters_only_cite_defined_keys` — no chapter cites an undefined `[@key]`.
+- `test_chapters_only_cite_defined_keys` — checks matches for
+  `@([A-Za-z][\w]+\d{4}\w+)` in enabled chapters against `references.bib`.
 - `test_chapters_only_link_defined_glossary_anchors` — no chapter links an
   undefined `#gl:` anchor.
 
@@ -110,3 +111,20 @@ confident the contract is still green — see the
 [authoring guide](authoring_guide.md).
 
 Canonical acceptance additionally runs `scripts/audit_textbook_quality.py --require-complete` across chapters, unit introductions, labs, question banks, reference appendices, and front matter. Manuscript integrity tests execute every authored Python block in a fresh subprocess with the project working directory, and verify source files remain unchanged. Real figure regressions distinguish all canonical figures from neutral draft illustrations and check deterministic repeated output.
+
+### Check generated diagrams
+
+From the root of a prepared standalone checkout with the
+[manuscript execution alias](api/README.md), generate the diagrams and audit
+the completed book with the generated diagram check enabled.
+
+```sh
+.venv/bin/python scripts/generate_diagrams.py
+.venv/bin/python scripts/audit_textbook_quality.py --require-complete --check-generated
+```
+
+`--check-generated` checks the Mermaid specifications and compares their names
+with the `.mmd` and `.png` file stems in `output/figures/mermaid/`. Either
+extension counts for a declared diagram. Missing or undeclared names fail
+the check. A passing inventory check establishes file presence by name.
+Use the [rendering instructions](development.md) to verify rendered output.
