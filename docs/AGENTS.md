@@ -1,7 +1,7 @@
 # `template_textbook/docs/` — Agent Guide
 
 Documentation set for the **authored book and separate draft scaffold** exemplar. The book's
-structure is data-driven from [`../manuscript/config.yaml`](../manuscript/config.yaml);
+structure is data-driven from [`manuscript/config.yaml`](manuscript/config.yaml);
 a tested `src/textbook` engine scaffolds/validates/illustrates the manuscript;
 thin `scripts/` orchestrators wire it into the reproducible pipeline.
 
@@ -10,6 +10,7 @@ thin `scripts/` orchestrators wire it into the reproducible pipeline.
 | Doc | Purpose |
 | --- | --- |
 | [`README.md`](README.md) | Human entry point + guide index |
+| [`api/README.md`](api/README.md) | Python authoring helpers, checkout commands, and internal module boundaries. |
 | [`architecture.md`](architecture.md) | Two-layer + thin-orchestrator design as applied here |
 | [`manuscript_guide.md`](manuscript_guide.md) | Parts → chapters → labs → questions; per-chapter required-element contract |
 | [`authoring_guide.md`](authoring_guide.md) | The fill-the-stubs workflow; growing the book while keeping the contract green |
@@ -35,4 +36,4 @@ Published on Zenodo (concept DOI `10.5281/zenodo.20533125`).
 ## See also
 
 - [`../AGENTS.md`](../AGENTS.md) — project map + promotion checklist
-- [`../../../../infrastructure`](../../../../infrastructure) — Layer-1 engine the scripts call
+- [Template infrastructure at the export source revision](https://github.com/docxology/template/tree/5f6566160ed5787b91a20fab984d31ce1366a8ee/infrastructure) — shared engine source recorded by the [export manifest](../.template-export.json)
