@@ -119,7 +119,7 @@ that is not defined — see the [testing guide](testing_guide.md).
 
 ## Rendering
 
-The [pinned Template renderer](development.md) builds PDF, HTML, EPUB, and
+The [standalone development and rendering recipe](development.md) builds PDF, HTML, EPUB, and
 DOCX using the manuscript configuration for layout, typography, and front
 matter. Generate assets in `output/figures/` before rendering. The development
 recipe links `docs/output` to the generated project output for relative figure
