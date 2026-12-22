@@ -59,6 +59,25 @@ Run the completion audit for the canonical book or after replacing draft markers
   `--check-generated` also checks Mermaid artifact inventory.
   [Audit command](../../scripts/audit_textbook_quality.py)
 
+## Worked-example summary command
+
+Run [`scripts/analysis.py`](../../scripts/analysis.py) from the textbook
+checkout after setting up the temporary root manuscript alias in the
+[development recipe](../development.md). The command reads the tracked
+sample CSV from `docs/manuscript/assets/data/` through that alias.
+
+```sh
+uv run --no-sync python scripts/analysis.py --output-dir output/data/examples
+```
+
+The command writes `worked_model_summary.json` under the requested
+directory. The default is `output/data/` under the checkout, and relative
+values of `--output-dir` resolve from the current directory. The command
+creates missing parents and atomically replaces an existing report at the
+same path. The flag changes only where the report is written. The
+[retained build snapshot](../../rendered/README.md) documents earlier
+publication artifacts separately.
+
 ## Internal modules
 
 [Constants](../../src/textbook/constants.py) define the chapter and stub
