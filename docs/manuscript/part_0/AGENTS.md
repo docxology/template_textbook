@@ -4,17 +4,11 @@ This file restates the **per-chapter authoring contract** for the three chapters
 in Part 0 (Orientation and Methods): [`orientation.md`](orientation.md),
 [`core_methods.md`](core_methods.md), and
 [`quantitative_foundations.md`](quantitative_foundations.md). The contract is
-identical book-wide; only the labels and filenames differ per part.
-[`constants.py`](../../../src/textbook/constants.py) defines the required
-headings, tokens, and draft markers. `validate_chapter` checks the chapter's
-structure, the manuscript-integrity tests exercise those checks, and the
-completion audit rejects remaining draft markers. Do not edit the tested
-engine; update its tests and callers when changing the contract.
-
-The public checkout tracks the authored files under `docs/manuscript/`.
-Project commands open the root-relative `manuscript/` path. In a disposable
-standalone checkout, use the [execution alias setup](../../api/README.md)
-to point that path at the authored files.
+identical book-wide; only the labels and filenames differ per part. The
+structural requirements are enforced by `src/textbook/constants.py`
+(`REQUIRED_SECTION_HEADINGS`, `REQUIRED_TOKENS`, `STUB_MARKERS`) and checked by
+`validate_chapter` plus `tests/test_manuscript_integrity.py`. Do not edit the
+tested engine; update its tests and callers when changing the contract.
 
 ## Every chapter in this part must contain
 
@@ -35,18 +29,18 @@ the stub markers the quality gate counts and must reach zero in a filled chapter
 
 | Item | Pattern | Examples (stems: `orientation`, `core_methods`, `quantitative_foundations`) |
 |------|---------|------|
-| Chapter file | `docs/manuscript/part_0/<stem>.md` | `docs/manuscript/part_0/orientation.md` |
+| Chapter file | `manuscript/part_0/<stem>.md` | `part_0/orientation.md` |
 | Section anchor | `{#sec:part_0_<stem>}` | `{#sec:part_0_core_methods}` |
 | Figure file | `part_0_<stem>.png` | `part_0_quantitative_foundations.png` |
 | Figure label | `{#fig:part_0_<stem>}` | `{#fig:part_0_orientation}` |
 | Equation label | `{#eq:part_0_<stem>...}` | `{#eq:part_0_quantitative_foundations}` |
 | Table label | `{#tbl:part_0_<stem>...}` | `{#tbl:part_0_core_methods}` |
-| Lab file | `docs/manuscript/labs/part_0/lab_<stem>.md` | `docs/manuscript/labs/part_0/lab_orientation.md` |
-| Question bank | `docs/manuscript/questions/part_0/q_<stem>.md` | `docs/manuscript/questions/part_0/q_core_methods.md` |
+| Lab file | `manuscript/labs/part_0/lab_<stem>.md` | `labs/part_0/lab_orientation.md` |
+| Question bank | `manuscript/questions/part_0/q_<stem>.md` | `questions/part_0/q_core_methods.md` |
 
 **Figure filename convention:** every per-chapter figure is named
 `<part>_<stem>.png` — here `part_0_<stem>.png` — produced by
-[`scripts/generate_figures.py`](../../../scripts/generate_figures.py) into the
+[`scripts/generate_figures.py`](../../scripts/generate_figures.py) into the
 project figures output. The crossref label `{#fig:part_0_<stem>}` must match the
 generated filename's stem so the reference resolves.
 
@@ -74,9 +68,9 @@ generated filename's stem so the reference resolves.
 - Use **uv**, never pip/npm.
 - Tests: `uv run --extra dev python -m pytest`.
 - Generate figures/diagrams via the thin orchestrators in
-  [`scripts/`](../../../scripts/); do not put computation in scripts.
+  [`../../scripts/`](../../scripts/); do not put computation in scripts.
 - Run the chapter gate with
-  [`scripts/audit_textbook_quality.py`](../../../scripts/audit_textbook_quality.py).
+  [`scripts/audit_textbook_quality.py`](../../scripts/audit_textbook_quality.py).
 
 See also: this part's [README](README.md), the repo-wide
 [Authoring Guide](../appendices/appendix_authoring_guide.md), and the

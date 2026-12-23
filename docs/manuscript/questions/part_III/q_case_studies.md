@@ -5,36 +5,36 @@ italics.
 
 ## Recall
 
-1. How does the analysis compute the condition means and the overall spread?
-   *(Answer: `textbook.analysis` uses NumPy to calculate condition means of
-   $2.20$, $3.50$, and $4.95$ in dose order. For all six observations
-   pooled together, `textbook.models.descriptive_statistics` returns the mean,
-   population standard deviation, minimum, maximum, and count.)*
+1. What two summary numbers does the chapter report for each condition group, and
+   which function computes them?
+   *(Answer: the per-group mean — e.g. $2.20$, $3.50$, $4.95$ — plus an overall
+   spread from `textbook.models.descriptive_statistics`, which returns mean, std,
+   min, max, and count.)*
 2. What do the slope and intercept of the fitted line
    [@eq:part_III_case_studies_fit] represent?
-   *(Answer: the slope ($\approx 1.375$) is the fitted change in response per
-   dose step. The intercept ($\approx 2.175$) is the fitted response at dose $0$.)*
+   *(Answer: the slope ($\approx 1.375$) is the response added per dose step; the
+   intercept ($\approx 2.175$) is the predicted response at dose $0$, which should
+   match the control mean.)*
 
 ## Application
 
 3. The intercept ($2.175$) is close to the control mean ($2.20$). Why is this a
    useful check rather than a coincidence to ignore?
-   *(Answer: their difference is the residual at dose $0$. Least squares fits
-   all three means at once and does not require an exact match to the control.
-   A large residual would warrant checking the inputs and the model fit.)*
+   *(Answer: a fit whose dose-$0$ prediction matches the measured control is
+   internally consistent; a large mismatch would signal a coding error or a poor
+   model.)*
 4. The line predicts $\widehat{y}(3) = 6.3$. Why should this prediction be
    flagged?
-   *(Answer: dose $3$ is outside the measured range $[0, 2]$. The extrapolation
-   assumes that the fitted trend continues. If the response levels off, the
-   line may overpredict.)*
+   *(Answer: dose $3$ is outside the measured range $[0, 2]$ — it is an
+   extrapolation, and real dose–response curves usually saturate, so a line will
+   overpredict.)*
 
 ## Synthesis
 
 5. With only three averaged points the fit reports $R^2 = 0.999$. Explain why this
    is weak evidence and describe one experiment that would strengthen — or
    overturn — the linear conclusion.
-   *(Answer: the fit estimates two parameters from three condition means,
-   leaving one residual degree of freedom. The high $R^2$ describes the fit to
-   those means and gives little evidence about new doses. Collect observations
-   at additional doses, including higher doses where appropriate, to test for
-   curvature and check whether the linear prediction generalises.)*
+   *(Answer: $R^2$ near $1$ on three points mostly reflects that a line can pass
+   through three dots; it says little about prediction. Collecting more doses,
+   especially higher ones, would reveal curvature/saturation and test whether the
+   linear model generalises. Accept reasoned alternatives.)*
