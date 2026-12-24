@@ -8,13 +8,14 @@
 # hundreds or thousands of pages without drifting from the structural contract.
 
 [build-system]
-requires = ["setuptools>=61.0"]
+requires = ["setuptools>=77.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "template_textbook"
 version = "0.2.0"
-license = {text = "CC-BY-4.0"}
+license = "Apache-2.0"
+license-files = ["LICENSE", "LICENSE-CONTENT.md"]
 description = "Modular, fillable textbook scaffold: data-driven manuscript (parts/chapters/labs/questions), tested computational backbone, deterministic figures + Mermaid diagrams, and a content scaffold/validation engine."
 authors = [{name = "Daniel Ari Friedman", email = "daniel@activeinference.institute"}]
 requires-python = ">=3.14"

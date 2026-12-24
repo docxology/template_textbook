@@ -105,7 +105,7 @@ A simple table with column alignment and a cross-referencable caption
 | beta      |    22    |      2.5 |
 | gamma     |   333    |    0.125 |
 
-The values above are mirrored in `manuscript/assets/data/format_gallery.csv` so
+The values above are mirrored in `docs/manuscript/assets/data/format_gallery.csv` so
 rendering examples remain evidence-addressable fixtures rather than anonymous
 literals.
 
@@ -297,7 +297,7 @@ Audio and video embed in HTML targets (PDF shows the caption + link). Syntax:
 ![Caption for a video.](../assets/media/demo.mp4){width=70%}
 ```
 
-A downloadable data file lives at `manuscript/assets/data/sample_dataset.csv`; a
+A downloadable data file lives at `docs/manuscript/assets/data/sample_dataset.csv`; a
 four-row excerpt appears below:
 
 : Four-row excerpt from `assets/data/sample_dataset.csv`. {#tbl:gallery_data}

@@ -6,7 +6,7 @@ Authoring contract for the three chapters in this directory:
 [`regulation_and_control.md`](regulation_and_control.md).
 
 This restates the book-wide contract as it applies to Part II. The structural
-rules below are checked by [`scripts/audit_textbook_quality.py`](../../scripts/audit_textbook_quality.py)
+rules below are checked by [`scripts/audit_textbook_quality.py`](../../../scripts/audit_textbook_quality.py)
 and `tests/test_manuscript_integrity.py`; keep them intact while you replace the
 `<!-- STUB -->`, `TODO:`, and `TKTK` markers with real content.
 
@@ -23,7 +23,7 @@ Every chapter in this part MUST contain, in order:
    alt text, pointing at the chapter's generated image (see filename convention).
 6. **A worked formalism** — a numbered equation `{#eq:...}` plus a parameter table
    `{#tbl:...}`. Reuse the tested formalisms in
-   [`src/textbook/models.py`](../../src/textbook/models.py) where they fit this part
+   [`src/textbook/models.py`](../../../src/textbook/models.py) where they fit this part
    (e.g. `logistic_growth`, `exponential_decay`, `half_life`, `saturating_response`).
 7. **An inline Mermaid diagram** — a fenced ```mermaid block.
 8. **Closing sections** — `Summary`, `Key Terms`, `Further Reading`, `Practice`.
@@ -37,7 +37,7 @@ Every chapter in this part MUST contain, in order:
   `[@eq:..]`, `[@sec:..]`. Never hand-number figures, tables, equations, or sections.
 - **Lab files:** `../labs/part_II/lab_<stem>.md`. **Question banks:**
   `../questions/part_II/q_<stem>.md`. The display titles for both are derived from
-  the parent chapter title by [`src/textbook/toc.py`](../../src/textbook/toc.py); do
+  the parent chapter title by [`src/textbook/toc.py`](../../../src/textbook/toc.py); do
   not retitle them by hand.
 
 ## Figure filename convention
@@ -51,7 +51,7 @@ Each chapter's figure is `<part>_<stem>.png` — for Part II:
 | `regulation_and_control` | `part_II_regulation_and_control.png` |
 
 These canonical model figures are generated deterministically by
-[`scripts/generate_figures.py`](../../scripts/generate_figures.py). When you replace
+[`scripts/generate_figures.py`](../../../scripts/generate_figures.py). When you replace
 a placeholder with a real figure, keep the exact `<part>_<stem>.png` name so the
 `[@fig:part_II_<stem>]` reference and the audit gate continue to resolve.
 
@@ -73,9 +73,9 @@ a placeholder with a real figure, keep the exact `<part>_<stem>.png` name so the
 - Use `uv` only — never `pip`/`npm`.
 - Run tests with `uv run --extra dev python -m pytest`.
 - Regenerate figures and diagrams through the scripts in
-  [`../../scripts/`](../../scripts/), not by editing generated PNGs directly.
+  [`../../../scripts/`](../../../scripts/), not by editing generated PNGs directly.
 - Add or reorder chapters by editing [`../config.yaml`](../config.yaml), then run
-  [`scripts/scaffold_chapter.py`](../../scripts/scaffold_chapter.py) to create any
+  [`scripts/scaffold_chapter.py`](../../../scripts/scaffold_chapter.py) to create any
   missing stubs in the correct shape.
 
 Markdown only; the sole permitted raw HTML is `<details>`. Use relative links

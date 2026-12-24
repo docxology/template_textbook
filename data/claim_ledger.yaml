@@ -5,28 +5,28 @@ claims:
     source: projects/templates/template_textbook/manuscript/config.yaml declared chapter count
     source_tier: project_source
     freshness: active
-    artifact_path: manuscript/config.yaml
+    artifact_path: docs/manuscript/config.yaml
   - claim_id: part-count
     kind: number
     value: 4
     source: projects/templates/template_textbook/manuscript/config.yaml declared part count
     source_tier: project_source
     freshness: active
-    artifact_path: manuscript/config.yaml
+    artifact_path: docs/manuscript/config.yaml
   - claim_id: citation-key-count
     kind: number
     value: 10
     source: projects/templates/template_textbook/src/textbook/constants.py CITATION_KEYS whitelist
     source_tier: project_source
     freshness: active
-    artifact_path: manuscript/references.bib
+    artifact_path: docs/manuscript/references.bib
   - claim_id: glossary-anchor-count
     kind: number
     value: 15
     source: projects/templates/template_textbook/src/textbook/constants.py GLOSSARY_ANCHORS
     source_tier: project_source
     freshness: active
-    artifact_path: manuscript/glossary.md
+    artifact_path: docs/manuscript/glossary.md
   - claim_id: stub-marker-types
     kind: number
     value: 3
@@ -54,4 +54,4 @@ claims:
     source: textbook formalism parameter tables use reciprocal seconds for rate constants
     source_tier: project_source
     freshness: active
-    artifact_path: manuscript/appendices/appendix_formalisms.md
+    artifact_path: docs/manuscript/appendices/appendix_formalisms.md

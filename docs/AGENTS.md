@@ -1,7 +1,7 @@
 # `template_textbook/docs/` — Agent Guide
 
 Documentation set for the **authored book and separate draft scaffold** exemplar. The book's
-structure is data-driven from [`../manuscript/config.yaml`](../manuscript/config.yaml);
+structure is data-driven from [`manuscript/config.yaml`](manuscript/config.yaml);
 a tested `src/textbook` engine scaffolds/validates/illustrates the manuscript;
 thin `scripts/` orchestrators wire it into the reproducible pipeline.
 
@@ -35,4 +35,4 @@ Published on Zenodo (concept DOI `10.5281/zenodo.20533125`).
 ## See also
 
 - [`../AGENTS.md`](../AGENTS.md) — project map + promotion checklist
-- [`../../../../infrastructure`](../../../../infrastructure) — Layer-1 engine the scripts call
+- [`infrastructure/`](https://github.com/docxology/template/tree/main/infrastructure) — Layer-1 engine the scripts call

@@ -6,7 +6,7 @@ cross-references are computed rather than typed.
 ## Layout
 
 The structure is declared in
-[`manuscript/config.yaml`](../manuscript/config.yaml) and mirrored on disk:
+[`manuscript/config.yaml`](manuscript/config.yaml) and mirrored on disk:
 
 ```
 manuscript/
@@ -98,14 +98,14 @@ shift; the cross-ref keeps prose correct as the book grows.
 ## Citations and glossary
 
 - Citations use `[@key]` and must resolve in
-  [`references.bib`](../manuscript/references.bib). The contract keys are the ten
+  [`references.bib`](manuscript/references.bib). The contract keys are the ten
   in `CITATION_KEYS`: `box1976science`, `sandve2013ten`, `nyquist1932regeneration`,
   `lorenz1963deterministic`, `may1976simple`, `wilkinson2016fair`, `shannon1948mathematical`,
   `turing1937computable`, `wilson2014best`, `taschuk2017ten`. Add real
   references to `references.bib` and keep `CITATION_KEYS` in sync when adding or revising
   authored content.
 - Glossary links use `[**term**](#gl:<anchor>)` and must resolve in
-  [`glossary.md`](../manuscript/glossary.md). The contract anchors are the
+  [`glossary.md`](manuscript/glossary.md). The contract anchors are the
   fifteen `GLOSSARY_ANCHORS`: `system`, `model`, `parameter`, `variable`,
   `equilibrium`, `feedback`, `gradient`, `threshold`, `network`, `dynamics`,
   `emergence`, `regulation`, `boundary`, `state`, `observable`.

@@ -22,7 +22,8 @@ from textbook import content
 from textbook.config import iter_chapters, iter_unit_intros, load_config, validate_config
 from textbook.constants import CITATION_KEYS, GLOSSARY_ANCHORS, REQUIRED_SECTION_HEADINGS
 
-MANUSCRIPT = Path(__file__).resolve().parent.parent / "manuscript"
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+MANUSCRIPT = PROJECT_ROOT / "docs" / "manuscript"
 CONFIG = load_config(MANUSCRIPT)
 CHAPTERS = iter_chapters(CONFIG)
 UNIT_INTROS = iter_unit_intros(CONFIG)
@@ -34,7 +35,7 @@ def test_config_is_valid():
 
 def test_claim_ledger_structural_counts_match_config():
     """Declared structural facts cannot drift from the config source of truth."""
-    ledger = yaml.safe_load((MANUSCRIPT.parent / "data" / "claim_ledger.yaml").read_text(encoding="utf-8"))
+    ledger = yaml.safe_load((PROJECT_ROOT / "data" / "claim_ledger.yaml").read_text(encoding="utf-8"))
     claims = {claim["claim_id"]: claim["value"] for claim in ledger["claims"]}
     assert claims["chapter-count"] == len(CHAPTERS)
     assert claims["part-count"] == len(CONFIG["units"])
@@ -169,7 +170,13 @@ def test_format_gallery_figure_refs_match_generator():
 
 def test_format_gallery_renders_as_well_formed_epub_xhtml(tmp_path):
     """The authored gallery must produce a structurally valid EPUB archive."""
-    gallery = MANUSCRIPT / "appendices" / "appendix_format_gallery.md"
+    from visualization.gallery import generate_gallery_figures
+
+    source = MANUSCRIPT / "appendices" / "appendix_format_gallery.md"
+    generate_gallery_figures(tmp_path / "output" / "figures" / "gallery")
+    gallery = tmp_path / "manuscript" / "appendices" / "appendix_format_gallery.md"
+    gallery.parent.mkdir(parents=True)
+    gallery.write_text(source.read_text(encoding="utf-8"), encoding="utf-8")
     epub = tmp_path / "format_gallery.epub"
 
     render_epub(
@@ -244,7 +251,7 @@ def test_documentation_placeholders_do_not_trigger_image_missing_diagnostics() -
 def test_canonical_book_is_complete_across_every_configured_section():
     from textbook.audit import run_manuscript_audit
 
-    report = run_manuscript_audit(MANUSCRIPT.parent, CONFIG, require_complete=True)
+    report = run_manuscript_audit(PROJECT_ROOT, CONFIG, require_complete=True)
     assert report.problems == ()
     assert report.total_stubs == 0
     assert report.total_words > 20000
@@ -290,10 +297,10 @@ def test_authored_python_example_executes_in_real_interpreter(label, code):
 
     paths = sorted(p for p in MANUSCRIPT.rglob("*") if p.is_file())
     before = {p: hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
-    bootstrap = f"import sys\nsys.path.insert(0, {str(MANUSCRIPT.parent / 'src')!r})\n"
+    bootstrap = f"import sys\nsys.path.insert(0, {str(PROJECT_ROOT / 'src')!r})\n"
     result = subprocess.run(
         [sys.executable, "-c", bootstrap + code],
-        cwd=MANUSCRIPT.parent,
+        cwd=PROJECT_ROOT,
         capture_output=True,
         text=True,
         timeout=30,

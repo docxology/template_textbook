@@ -40,7 +40,7 @@ the stub markers the quality gate counts and must reach zero in a filled chapter
 
 **Figure filename convention:** every per-chapter figure is named
 `<part>_<stem>.png` — here `part_0_<stem>.png` — produced by
-[`scripts/generate_figures.py`](../../scripts/generate_figures.py) into the
+[`scripts/generate_figures.py`](../../../scripts/generate_figures.py) into the
 project figures output. The crossref label `{#fig:part_0_<stem>}` must match the
 generated filename's stem so the reference resolves.
 
@@ -68,9 +68,9 @@ generated filename's stem so the reference resolves.
 - Use **uv**, never pip/npm.
 - Tests: `uv run --extra dev python -m pytest`.
 - Generate figures/diagrams via the thin orchestrators in
-  [`../../scripts/`](../../scripts/); do not put computation in scripts.
+  [`../../../scripts/`](../../../scripts/); do not put computation in scripts.
 - Run the chapter gate with
-  [`scripts/audit_textbook_quality.py`](../../scripts/audit_textbook_quality.py).
+  [`scripts/audit_textbook_quality.py`](../../../scripts/audit_textbook_quality.py).
 
 See also: this part's [README](README.md), the repo-wide
 [Authoring Guide](../appendices/appendix_authoring_guide.md), and the

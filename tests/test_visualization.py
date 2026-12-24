@@ -65,7 +65,7 @@ def test_generate_chapter_figures_uses_source_bound_case_study_plot(tmp_path):
 
 
 def test_case_study_figure_changes_when_source_measurement_changes(tmp_path):
-    source = PROJECT_ROOT / "manuscript" / "assets" / "data" / "sample_dataset.csv"
+    source = PROJECT_ROOT / "docs" / "manuscript" / "assets" / "data" / "sample_dataset.csv"
     alternate = tmp_path / "alternate.csv"
     alternate.write_text(source.read_text(encoding="utf-8").replace("5.10,0.30", "7.10,0.30"), encoding="utf-8")
 
@@ -89,7 +89,7 @@ def test_generate_all_figures(tmp_path):
 
 def test_figure_registry_entries_match_manuscript_labels(tmp_path):
     plots.generate_all_figures(tmp_path)
-    entries = collect_figure_registry_entries(PROJECT_ROOT / "manuscript", tmp_path)
+    entries = collect_figure_registry_entries(PROJECT_ROOT / "docs" / "manuscript", tmp_path)
     labels = {entry.label for entry in entries}
     assert "fig:part_0_orientation" in labels
     assert "fig:gallery_line" in labels
@@ -120,7 +120,7 @@ def test_figure_registry_accepts_configured_new_chapter_authored_alt_text(tmp_pa
     config = load_config(manuscript)
     existing, added = iter_chapters(config)
     existing.path(manuscript).write_text(
-        existing.path(PROJECT_ROOT / "manuscript").read_text(encoding="utf-8"),
+        existing.path(PROJECT_ROOT / "docs" / "manuscript").read_text(encoding="utf-8"),
         encoding="utf-8",
     )
     authored_alt = (
@@ -182,11 +182,11 @@ def test_figure_registry_validates_manuscript_references(tmp_path):
     from visualization.gallery import generate_gallery_figures
 
     paths.extend(generate_gallery_figures(tmp_path / "gallery"))
-    registry = write_figure_registry(PROJECT_ROOT / "manuscript", tmp_path)
+    registry = write_figure_registry(PROJECT_ROOT / "docs" / "manuscript", tmp_path)
 
     ok, issues = validate_figure_registry(
         registry,
-        PROJECT_ROOT / "manuscript",
+        PROJECT_ROOT / "docs" / "manuscript",
         require_accessibility=True,
     )
 

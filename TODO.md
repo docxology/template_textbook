@@ -16,7 +16,7 @@ keeps a capability blocked rather than silently promoting it.
 
 ## Integrity and template-status gaps
 
-- Keep `manuscript/config.yaml` as the only source of truth for units, chapters,
+- Keep `docs/manuscript/config.yaml` as the only source of truth for units, chapters,
   appendices, labs, and question banks.
 - Keep canonical authored chapters separate from generated draft fixtures.
 - Keep the structured scaffold audit (`textbook.audit.run_manuscript_audit`)
@@ -24,7 +24,7 @@ keeps a capability blocked rather than silently promoting it.
 
 ## Configurable-surface gaps
 
-- `manuscript/config.yaml.example` is checked against the live shape by
+- `docs/manuscript/config.yaml.example` is checked against the live shape by
   `tests/test_contracts.py::test_live_and_example_config_shapes_are_lockstep`;
   extend that contract when `units:` or appendix keys change.
 
@@ -39,9 +39,9 @@ keeps a capability blocked rather than silently promoting it.
 
 The rows below describe remaining acceptance and repairs, not a claim that
 existing implementations are missing. Inspect current source and the dated
-[program record](../../../docs/maintenance/platform-4-upgrade.md) first.
+[program record](https://github.com/docxology/template/blob/main/docs/maintenance/platform-4-upgrade.md) first.
 Set `P4_PROJECT_ROOT` to this project's absolute canonical checkout and prepare
-its locked environment using the [runtime matrix guide](../../../docs/development/public-runtime-matrix.md).
+its locked environment using the [runtime matrix guide](https://github.com/docxology/template/blob/main/docs/development/public-runtime-matrix.md).
 Run one project per pytest process under the producer's declared finite outer
 deadline and source-owned per-case limits. The whole-selection domain command
 is an explicit acceptance opt-in: prepare its declared unpaid tool/model

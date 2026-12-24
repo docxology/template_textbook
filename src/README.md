@@ -18,7 +18,7 @@ logic.
 | `textbook/analysis.py` | Canonical worked-example parameters and deterministic summary generation; persisted inputs travel with outputs. |
 | `visualization/` | Deterministic matplotlib figure generators (worked models + canonical chapter figures). See [`visualization/README.md`](visualization/README.md). |
 | `mermaid/` | Mermaid diagram sources + PNG/`.mmd`-fallback renderer driven by `diagram_specs.yaml`. See [`mermaid/README.md`](mermaid/README.md). |
-| `textbook_paths.py` | Project-root and output-directory resolution. |
+| `template_textbook/textbook_paths.py` | Project-root and canonical `docs/manuscript/` resolution (with legacy `manuscript/` fallback). |
 | `textbook_io.py` | Atomic text writes (`write_text_atomic`) and small file helpers. |
 | `textbook_logging.py` | `get_logger` — consistent logging across scripts and modules. |
 | `textbook_visuals.py` | Shared figure-style helpers used by `visualization/`. |
