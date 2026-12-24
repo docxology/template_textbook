@@ -40,7 +40,7 @@ import csv
 import numpy as np
 from textbook import models
 
-rows = list(csv.DictReader(open("manuscript/assets/data/sample_dataset.csv")))
+rows = list(csv.DictReader(open("docs/manuscript/assets/data/sample_dataset.csv")))
 groups: dict[str, list[float]] = {}
 for r in rows:
     groups.setdefault(r["condition"], []).append(float(r["measurement"]))

@@ -1,11 +1,11 @@
 """Author tool: materialise missing chapter/lab/question stub files from config.
 
-For every chapter declared in ``manuscript/config.yaml`` this writes (when
+For every chapter declared in ``docs/manuscript/config.yaml`` this writes (when
 absent) a contract-satisfying stub:
 
-* chapter   -> ``manuscript/<part>/<file>``
-* lab       -> ``manuscript/labs/<part_id>/lab_<stem>.md``
-* questions -> ``manuscript/questions/<part_id>/q_<stem>.md``
+* chapter   -> ``docs/manuscript/<part>/<file>``
+* lab       -> ``docs/manuscript/labs/<part_id>/lab_<stem>.md``
+* questions -> ``docs/manuscript/questions/<part_id>/q_<stem>.md``
 
 Existing files are left untouched unless ``--force`` is given. This is the
 intended way to grow the book: add entries to ``config.yaml``, run this, then
@@ -16,7 +16,7 @@ from __future__ import annotations
 
 import argparse
 
-from _bootstrap import PROJECT as PROJECT_DIR, ensure_project_paths
+from _bootstrap import MANUSCRIPT as MANUSCRIPT_DIR, PROJECT as PROJECT_DIR, ensure_project_paths
 
 ensure_project_paths()
 
@@ -24,7 +24,7 @@ ensure_project_paths()
 def main() -> int:
     """CLI entry point."""
     from textbook import content
-    from textbook.config import iter_chapters, iter_unit_intros, load_config
+    from textbook.config import iter_chapters, iter_unit_intros, load_config, validate_config
     from template_textbook.textbook_io import write_text_atomic
     from template_textbook.textbook_logging import get_logger
 
@@ -34,8 +34,14 @@ def main() -> int:
     parser.add_argument("--part", help="Only scaffold chapters in this part id (e.g. part_I)")
     args = parser.parse_args()
 
-    manuscript = PROJECT_DIR / "manuscript"
+    manuscript = MANUSCRIPT_DIR
     config = load_config(manuscript)
+    problems = validate_config(config)
+    if problems:
+        print(f"[scaffold_chapter] refusing to write: {len(problems)} config problem(s):")
+        for problem in problems:
+            print(f"  ✗ {problem}")
+        return 1
 
     written = 0
     skipped = 0

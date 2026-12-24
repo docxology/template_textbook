@@ -14,7 +14,7 @@ from textbook.analysis import (
 )
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-DATASET = PROJECT_ROOT / "manuscript" / "assets" / "data" / "sample_dataset.csv"
+DATASET = PROJECT_ROOT / "docs" / "manuscript" / "assets" / "data" / "sample_dataset.csv"
 
 
 def test_worked_model_summary_retains_inputs_and_outputs() -> None:
@@ -114,7 +114,7 @@ def test_computed_evidence_supports_authored_strict_analysis(
         "labs/part_II/lab_systems_overview.md",
         "labs/part_0/lab_quantitative_foundations.md",
     ):
-        passage = PROJECT_ROOT / "manuscript" / relative
+        passage = PROJECT_ROOT / "docs" / "manuscript" / relative
         report = validate_text_against_registry(passage.read_text(encoding="utf-8"), registry)
         unsupported.update(issue.value for issue in report.errors if issue.kind == "number")
     assert unsupported & target_values == (target_values if remove_instructional_evidence else set())

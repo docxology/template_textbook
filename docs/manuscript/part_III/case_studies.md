@@ -2,7 +2,7 @@
 
 ![Instructional fixture values with supplied error bars across the control, low-treatment,
 and high-treatment conditions, generated directly from
-`manuscript/assets/data/sample_dataset.csv`.](../../output/figures/part_III_case_studies.png){#fig:part_III_case_studies width=75%}
+`docs/manuscript/assets/data/sample_dataset.csv`.](../../output/figures/part_III_case_studies.png){#fig:part_III_case_studies width=75%}
 
 <!-- alt: Six instructional fixture values increase across control, low-treatment, and
 high-treatment conditions; each point has a vertical standard-error interval. -->

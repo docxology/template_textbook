@@ -9,7 +9,26 @@ from typing import Any
 
 import yaml
 
-DEFAULT_MANUSCRIPT = Path(__file__).resolve().parents[2] / "manuscript"
+from template_textbook.textbook_paths import manuscript_dir
+
+DEFAULT_MANUSCRIPT = manuscript_dir(Path(__file__).resolve().parents[2])
+
+
+def resolve_manuscript_path(manuscript_dir: Path, *parts: str) -> Path:
+    """Join ``parts`` beneath the manuscript root, rejecting escaping paths.
+
+    Config paths are validated before use, but this check keeps every consumer
+    (audit, scaffold, appendix lookup) confined to the manuscript tree even when
+    called directly with a hand-built reference.
+    """
+    base = Path(manuscript_dir)
+    candidate = base.joinpath(*parts)
+    try:
+        resolved_base = base.resolve()
+        candidate.resolve().relative_to(resolved_base)
+    except ValueError as exc:
+        raise ValueError(f"path escapes the manuscript directory: {'/'.join(parts)}") from exc
+    return candidate
 
 
 @dataclass(frozen=True)
@@ -29,7 +48,7 @@ class UnitIntroRef:
 
     def path(self, manuscript_dir: Path) -> Path:
         """Absolute path to the unit intro markdown file."""
-        return Path(manuscript_dir) / self.directory / self.file
+        return resolve_manuscript_path(manuscript_dir, self.directory, self.file)
 
 
 @dataclass(frozen=True)
@@ -51,7 +70,7 @@ class ChapterRef:
 
     def path(self, manuscript_dir: Path) -> Path:
         """Absolute path to the chapter markdown file."""
-        return Path(manuscript_dir) / self.directory / self.file
+        return resolve_manuscript_path(manuscript_dir, self.directory, self.file)
 
 
 def load_config(path: Path | str | None = None) -> dict[str, Any]:
@@ -165,8 +184,12 @@ def declared_appendix_paths(manuscript_dir: Path, config: dict[str, Any], catego
     if category == "reference":
         for entry in entries:
             if isinstance(entry, dict) and isinstance(entry.get("file"), str):
-                appendix_path = Path(manuscript_dir) / "appendices" / entry["file"]
-                paths.append(appendix_path if appendix_path.exists() else Path(manuscript_dir) / entry["file"])
+                appendices = resolve_manuscript_path(manuscript_dir, "appendices", entry["file"])
+                paths.append(
+                    appendices
+                    if appendices.exists()
+                    else resolve_manuscript_path(manuscript_dir, entry["file"])
+                )
         return paths
     for group in entries:
         if not isinstance(group, dict) or not isinstance(group.get("unit"), str):
@@ -177,7 +200,7 @@ def declared_appendix_paths(manuscript_dir: Path, config: dict[str, Any], catego
         for entry in files:
             filename = entry.get("file") if isinstance(entry, dict) else entry
             if isinstance(filename, str):
-                paths.append(Path(manuscript_dir) / category / group["unit"] / filename)
+                paths.append(resolve_manuscript_path(manuscript_dir, category, group["unit"], filename))
     return paths
 
 
@@ -246,6 +269,56 @@ def validate_config(config: dict[str, Any]) -> list[str]:
                 seen_paths.add(key)
             if not chapter.get("title"):
                 issues.append(f"chapter {pid}/{file} missing title")
+
+    front_matter = config.get("front_matter")
+    if isinstance(front_matter, dict):
+        files = front_matter.get("files", [])
+        if isinstance(files, list):
+            for index, entry in enumerate(files):
+                if isinstance(entry, dict):
+                    issues.extend(
+                        _validate_relative_path(
+                            entry.get("file"), f"front_matter.files[{index}].file", markdown=True
+                        )
+                    )
+
+    appendices = config.get("appendices")
+    if isinstance(appendices, dict):
+        reference = appendices.get("reference", [])
+        if isinstance(reference, list):
+            for index, entry in enumerate(reference):
+                if isinstance(entry, dict):
+                    issues.extend(
+                        _validate_relative_path(
+                            entry.get("file"), f"appendices.reference[{index}].file", markdown=True
+                        )
+                    )
+        for category in ("labs", "questions"):
+            groups = appendices.get(category, [])
+            if not isinstance(groups, list):
+                continue
+            for index, group in enumerate(groups):
+                if not isinstance(group, dict):
+                    continue
+                issues.extend(
+                    _validate_relative_path(
+                        group.get("unit"),
+                        f"appendices.{category}[{index}].unit",
+                        directory_only=True,
+                    )
+                )
+                files = group.get("files", [])
+                if not isinstance(files, list):
+                    continue
+                for file_index, entry in enumerate(files):
+                    filename = entry.get("file") if isinstance(entry, dict) else entry
+                    issues.extend(
+                        _validate_relative_path(
+                            filename,
+                            f"appendices.{category}[{index}].files[{file_index}]",
+                            markdown=True,
+                        )
+                    )
     return issues
 
 
@@ -287,6 +360,7 @@ __all__ = [
     "iter_chapters",
     "iter_unit_intros",
     "load_config",
+    "resolve_manuscript_path",
     "unit_blocks",
     "validate_config",
 ]

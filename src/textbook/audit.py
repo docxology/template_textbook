@@ -15,8 +15,10 @@ from textbook.config import (
     declared_unit_intro_paths,
     iter_chapters,
     iter_unit_intros,
+    resolve_manuscript_path,
     validate_config,
 )
+from template_textbook.textbook_paths import manuscript_dir as resolve_manuscript_dir
 
 
 _SKIPPED_PART_DOCS = frozenset({"AGENTS.md", "README.md", "SYNTAX.md"})
@@ -163,8 +165,10 @@ def run_manuscript_audit(
     chapter companions, including front matter and references, to exist with
     no draft markers. Totals include each distinct audited file once.
     """
-    manuscript_dir = project_dir / "manuscript"
+    manuscript_dir = resolve_manuscript_dir(project_dir)
     problems: list[str] = list(validate_config(config))
+    if problems:
+        return AuditReport(problems=tuple(problems), rows=(), total_words=0, total_stubs=0)
     rows: list[str] = []
     total_words = 0
     total_stubs = 0
@@ -256,7 +260,9 @@ def _additional_sections(manuscript_dir: Path, config: dict[str, Any]) -> list[t
         if isinstance(files, list):
             for entry in files:
                 if isinstance(entry, dict) and isinstance(entry.get("file"), str):
-                    sections.append(("configured front matter", manuscript_dir / entry["file"]))
+                    sections.append(
+                        ("configured front matter", resolve_manuscript_path(manuscript_dir, entry["file"]))
+                    )
     return sections
 
 

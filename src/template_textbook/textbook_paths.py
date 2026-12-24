@@ -3,10 +3,11 @@
 Three levels of path are exposed:
 
 * ``PROJECT`` — the root directory of this textbook project
-  (parent of ``src/``, ``manuscript/``, ``scripts/``).
+  (parent of ``src/``, ``docs/manuscript/``, ``scripts/``).
 * ``SRC`` — the ``src/`` package directory added to ``sys.path`` so project
   modules are importable without installation.
-* ``MANUSCRIPT`` — the ``manuscript/`` directory (config, chapters, labs, etc.)
+* ``MANUSCRIPT`` — the ``docs/manuscript/`` directory (config, chapters, labs,
+  etc.), or the legacy ``manuscript/`` directory in older checkouts.
 
 :func:`ensure_project_paths` is the canonical bootstrap call; scripts should
 call it before importing any project module when running outside the normal
@@ -22,7 +23,16 @@ from pathlib import Path
 PROJECT = Path(__file__).resolve().parents[2]
 SRC = PROJECT / "src"
 SCRIPTS_DIR = PROJECT / "scripts"
-MANUSCRIPT = PROJECT / "manuscript"
+
+
+def manuscript_dir(project: Path) -> Path:
+    """Resolve the canonical ``docs/manuscript`` directory or a legacy scaffold."""
+    canonical = Path(project) / "docs" / "manuscript"
+    legacy = Path(project) / "manuscript"
+    return canonical if canonical.is_dir() or not legacy.is_dir() else legacy
+
+
+MANUSCRIPT = manuscript_dir(PROJECT)
 
 
 def ensure_project_paths(
@@ -120,5 +130,6 @@ __all__ = [
     "discover_template_root",
     "ensure_project_paths",
     "is_template_root",
+    "manuscript_dir",
     "template_root",
 ]

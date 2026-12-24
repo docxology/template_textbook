@@ -50,7 +50,8 @@ numbered at render time by `pandoc-crossref`. See [`SYNTAX.md`](SYNTAX.md).
 
 ## Render Flow
 
-The PDF is built, not typeset by hand. From the repository root:
+The PDF is built, not typeset by hand. From a `docxology/template` monorepo
+checkout (the render pipeline lives there), run:
 
 ```bash
 # 1. Generate figures and diagrams (the analysis stage; deterministic)
@@ -71,15 +72,20 @@ writes the PDF to `output/templates/template_textbook/pdf/`.
 
 ## Validating as You Write
 
+From the standalone project root:
+
 ```bash
 # Structural contract + stub accounting
-uv run python scripts/audit_textbook_quality.py --project templates/template_textbook
+uv run python scripts/audit_textbook_quality.py --require-complete
 
 # Manuscript-integrity tests (headings, labels, citations, glossary anchors)
-uv run --extra dev python -m pytest projects/templates/template_textbook/tests/test_manuscript_integrity.py -v
+uv run --extra dev python -m pytest tests/test_manuscript_integrity.py -v
+```
 
-# Markdown validation
-uv run python -m infrastructure.validation.cli markdown projects/templates/template_textbook/manuscript/
+Monorepo-only Markdown validation (run inside a `docxology/template` checkout):
+
+```bash
+uv run python -m infrastructure.validation.cli markdown projects/templates/template_textbook/docs/manuscript/
 ```
 
 For the full editing contract see [`AGENTS.md`](AGENTS.md); for the authoring
