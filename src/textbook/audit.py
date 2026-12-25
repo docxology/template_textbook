@@ -246,8 +246,8 @@ def _additional_sections(manuscript_dir: Path, config: dict[str, Any]) -> list[t
     for chapter in iter_chapters(config):
         sections.extend(
             (
-                ("lab", manuscript_dir / "labs" / chapter.part_id / f"lab_{chapter.stem}.md"),
-                ("question", manuscript_dir / "questions" / chapter.part_id / f"q_{chapter.stem}.md"),
+                ("lab", chapter.lab_path(manuscript_dir)),
+                ("question", chapter.question_path(manuscript_dir)),
             )
         )
     for category in ("reference", "labs", "questions"):

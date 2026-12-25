@@ -11,7 +11,7 @@ import argparse
 import json
 from pathlib import Path
 
-from _bootstrap import MANUSCRIPT, PROJECT as PROJECT_DIR, ensure_project_paths
+from _bootstrap import MANUSCRIPT, OUTPUT_DIR, PROJECT as PROJECT_DIR, ensure_project_paths
 
 ensure_project_paths()
 
@@ -24,7 +24,7 @@ def main() -> int:
 
     logger = get_logger(__name__)
     parser = argparse.ArgumentParser(description="Compute worked-model summary data")
-    parser.add_argument("--output-dir", type=Path, default=PROJECT_DIR / "output" / "data")
+    parser.add_argument("--output-dir", type=Path, default=OUTPUT_DIR / "data")
     args = parser.parse_args()
 
     dataset_path = MANUSCRIPT / "assets" / "data" / "sample_dataset.csv"

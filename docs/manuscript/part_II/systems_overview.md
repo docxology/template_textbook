@@ -1,6 +1,6 @@
 # Systems Overview {#sec:part_II_systems_overview}
 
-![Deterministic logistic trajectories at three positive growth rates with common initial state and capacity.](../../output/figures/part_II_systems_overview.png){#fig:part_II_systems_overview width=90%}
+![Deterministic logistic trajectories at three positive growth rates with common initial state and capacity.](../../../output/figures/part_II_systems_overview.png){#fig:part_II_systems_overview width=90%}
 
 <!-- alt: Three smooth S-shaped quantity-versus-time curves start at five units and approach a dashed capacity line at one hundred; higher rates reach the middle of the transition sooner. -->
 

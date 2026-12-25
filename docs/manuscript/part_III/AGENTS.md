@@ -20,7 +20,7 @@ A chapter omitting any required element is precisely the known-wrong fixture sha
 1. **Labelled H1** — the chapter title plus its section anchor:
    `# <Title> {#sec:part_III_<stem>}`.
 2. **One figure** with a Pandoc-crossref label and alt text:
-   `![caption](../../output/figures/part_III_<stem>.png){#fig:part_III_<stem> width=90%}`
+   `![caption](../../../output/figures/part_III_<stem>.png){#fig:part_III_<stem> width=90%}`
    followed by an `<!-- alt: ... -->` comment.
 3. **Metadata badge** — the `<!-- chapter-metadata-badge -->` marker and its
    level / read-time / prerequisites line.

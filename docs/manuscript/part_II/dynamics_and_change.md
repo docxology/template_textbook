@@ -1,6 +1,6 @@
 # Dynamics and Change {#sec:part_II_dynamics_and_change}
 
-![Deterministic exponential decay with its first half-life marked.](../../output/figures/part_II_dynamics_and_change.png){#fig:part_II_dynamics_and_change width=90%}
+![Deterministic exponential decay with its first half-life marked.](../../../output/figures/part_II_dynamics_and_change.png){#fig:part_II_dynamics_and_change width=90%}
 
 <!-- alt: A smooth quantity-versus-time curve starts at one hundred and decreases toward zero; a vertical dashed line at approximately one point three nine time units marks where the remaining amount is fifty. -->
 

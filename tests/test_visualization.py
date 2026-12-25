@@ -262,7 +262,7 @@ def test_figure_registry_extracts_from_output_figures_path(tmp_path):
     from visualization.registry import _figure_filename
 
     # A path that has 'output/figures' in the middle.
-    image_path = "../../output/figures/gallery/gallery_bar.png"
+    image_path = "../../../output/figures/gallery/gallery_bar.png"
     resolved = (tmp_path / image_path).resolve()  # won't be under figures_root
     figures_root = tmp_path / "nowhere"  # resolved won't be relative to this
     result = _figure_filename(image_path, resolved, figures_root)

@@ -127,6 +127,21 @@ def test_chapter_path_accessor_refuses_absolute_directory(tmp_path):
         chapter.path(tmp_path / "docs" / "manuscript")
 
 
+@pytest.mark.parametrize("method", ["lab_path", "question_path"])
+def test_chapter_lab_and_question_accessors_refuse_escaping_unit_id(tmp_path, method):
+    chapter = ChapterRef(
+        part_id="../../outside",
+        part_label="I",
+        part_title="P",
+        directory="part_I",
+        file="chapter.md",
+        title="A",
+        enabled=True,
+    )
+    with pytest.raises(ValueError, match="escapes the manuscript directory"):
+        getattr(chapter, method)(tmp_path / "docs" / "manuscript")
+
+
 def _copy_project_shell(target: Path) -> None:
     shutil.copytree(PROJECT_ROOT / "scripts", target / "scripts")
     shutil.copytree(PROJECT_ROOT / "src", target / "src")
@@ -171,3 +186,41 @@ units:
     assert result.returncode == 1
     assert "refusing to write" in result.stdout
     assert list(tmp_path.rglob("escaped.md")) == []
+
+
+@pytest.mark.parametrize(
+    "unit_id",
+    ["../escaped_unit", "../../../outside_unit", "/absolute/unit", "nested/unit"],
+)
+def test_scaffold_cli_refuses_traversing_unit_id(tmp_path, unit_id):
+    """A traversing unit id must fail validation before any lab/question write."""
+    project = tmp_path / "project"
+    _copy_project_shell(project)
+    _write_config(
+        project,
+        f"""book:
+  title: Test
+units:
+  - id: {unit_id}
+    title: P
+    directory: part_I
+    chapters:
+      - file: chapter.md
+        title: C
+""",
+    )
+
+    result = subprocess.run(
+        [sys.executable, str(project / "scripts" / "scaffold_chapter.py")],
+        cwd=project,
+        capture_output=True,
+        text=True,
+        timeout=30,
+        check=False,
+    )
+
+    assert result.returncode == 1
+    assert "refusing to write" in result.stdout
+    assert "units[0].id" in result.stdout
+    assert list(tmp_path.rglob("lab_chapter.md")) == []
+    assert list(tmp_path.rglob("q_chapter.md")) == []

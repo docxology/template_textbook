@@ -66,14 +66,8 @@ def main() -> int:
             continue
         targets = [
             (chapter.path(manuscript), content.scaffold_chapter(chapter)),
-            (
-                manuscript / "labs" / chapter.part_id / f"lab_{chapter.stem}.md",
-                content.scaffold_lab(chapter),
-            ),
-            (
-                manuscript / "questions" / chapter.part_id / f"q_{chapter.stem}.md",
-                content.scaffold_question_bank(chapter),
-            ),
+            (chapter.lab_path(manuscript), content.scaffold_lab(chapter)),
+            (chapter.question_path(manuscript), content.scaffold_question_bank(chapter)),
         ]
         for path, text in targets:
             if path.exists() and not args.force:

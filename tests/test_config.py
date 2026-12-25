@@ -193,6 +193,27 @@ def test_validate_config_rejects_unsafe_or_nonportable_paths(field, value, needl
     assert any(needle in issue for issue in issues), issues
 
 
+@pytest.mark.parametrize(
+    "unit_id,needle",
+    [
+        ("../../outside", "path traversal"),
+        ("/absolute/outside", "must be relative"),
+        ("part\\I", "path traversal"),
+        ("nested/unit", "single directory name"),
+    ],
+)
+def test_validate_config_rejects_unsafe_unit_ids(unit_id, needle):
+    """The unit id is used as a lab/question directory, so it must stay portable."""
+    part = {
+        "id": unit_id,
+        "title": "Fundamentals",
+        "directory": "part_I",
+        "chapters": [{"file": "chapter.md", "title": "Chapter"}],
+    }
+    issues = validate_config({"book": {"title": "t"}, "units": [part]})
+    assert any("units[0].id" in issue and needle in issue for issue in issues), issues
+
+
 def test_validate_config_rejects_duplicate_paths_across_parts():
     """Different part IDs cannot silently map to the same source file."""
     config = {
