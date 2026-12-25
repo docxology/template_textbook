@@ -1,6 +1,6 @@
 # Quantitative Foundations {#sec:part_0_quantitative_foundations}
 
-![Synthetic paired observations and their fitted trend illustrate the difference between individual variation and a summary.](../../output/figures/part_0_quantitative_foundations.png){#fig:part_0_quantitative_foundations width=90%}
+![Synthetic paired observations and their fitted trend illustrate the difference between individual variation and a summary.](../../../output/figures/part_0_quantitative_foundations.png){#fig:part_0_quantitative_foundations width=90%}
 
 <!-- alt: A rising cloud of synthetic observations is crossed by a fitted line; the point-to-line deviations remain visible instead of being hidden by an average. -->
 

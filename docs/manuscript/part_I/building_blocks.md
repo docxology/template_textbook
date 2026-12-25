@@ -1,6 +1,6 @@
 # Building Blocks {#sec:part_I_building_blocks}
 
-![Static saturating responses with a shared half-saturation input and different shape exponents.](../../output/figures/part_I_building_blocks.png){#fig:part_I_building_blocks width=90%}
+![Static saturating responses with a shared half-saturation input and different shape exponents.](../../../output/figures/part_I_building_blocks.png){#fig:part_I_building_blocks width=90%}
 
 <!-- alt: Three input-versus-response curves rise from zero toward one and all pass through response one half at input three; larger exponents sharpen the transition around that point. -->
 

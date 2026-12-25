@@ -9,9 +9,9 @@ filter. For the rules governing *where* these must appear, see [`AGENTS.md`](AGE
 Reference a generated PNG, give it a label, and add an alt-text comment:
 
 ```markdown
-# In a chapter (manuscript/<part>/<chapter>.md) use two `..` to reach output/figures/:
-![Caption describing the figure.](../../output/figures/part_0_orientation.png){#fig:part_0_orientation width=90%}
-# (A top-level manuscript/*.md file would use a single `..`.)
+# In a chapter (docs/manuscript/<part>/<chapter>.md) use three `..` to reach output/figures/:
+![Caption describing the figure.](../../../output/figures/part_0_orientation.png){#fig:part_0_orientation width=90%}
+# (A top-level docs/manuscript/*.md file would use two `..`.)
 
 <!-- alt: One-sentence description of the figure for accessibility. -->
 ```

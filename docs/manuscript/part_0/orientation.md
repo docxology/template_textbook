@@ -1,6 +1,6 @@
 # Orientation to the Field {#sec:part_0_orientation}
 
-![Deterministic logistic trajectories at three positive growth rates with common initial state and capacity.](../../output/figures/part_0_orientation.png){#fig:part_0_orientation width=90%}
+![Deterministic logistic trajectories at three positive growth rates with common initial state and capacity.](../../../output/figures/part_0_orientation.png){#fig:part_0_orientation width=90%}
 
 <!-- alt: Three smooth S-shaped quantity-versus-time curves start at five units and approach a dashed capacity line at one hundred; higher rates reach the middle of the transition sooner. -->
 

@@ -1,6 +1,6 @@
 # Applied Models {#sec:part_III_applied_models}
 
-![Static saturating responses with a shared half-saturation input and different shape exponents.](../../output/figures/part_III_applied_models.png){#fig:part_III_applied_models width=90%}
+![Static saturating responses with a shared half-saturation input and different shape exponents.](../../../output/figures/part_III_applied_models.png){#fig:part_III_applied_models width=90%}
 
 <!-- alt: Three input-versus-response curves rise from zero toward one and all pass through response one half at input three; larger exponents sharpen the transition around that point. -->
 

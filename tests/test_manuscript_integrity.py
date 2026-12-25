@@ -174,7 +174,7 @@ def test_format_gallery_renders_as_well_formed_epub_xhtml(tmp_path):
 
     source = MANUSCRIPT / "appendices" / "appendix_format_gallery.md"
     generate_gallery_figures(tmp_path / "output" / "figures" / "gallery")
-    gallery = tmp_path / "manuscript" / "appendices" / "appendix_format_gallery.md"
+    gallery = tmp_path / "docs" / "manuscript" / "appendices" / "appendix_format_gallery.md"
     gallery.parent.mkdir(parents=True)
     gallery.write_text(source.read_text(encoding="utf-8"), encoding="utf-8")
     epub = tmp_path / "format_gallery.epub"
@@ -207,21 +207,26 @@ def test_format_gallery_renders_as_well_formed_epub_xhtml(tmp_path):
 
 @pytest.mark.slow
 def test_every_chapter_figure_resolves_and_is_producible(tmp_path):
-    """Every chapter's `![](...png)` must (1) resolve under output/figures/ from the
-    chapter's own location and (2) be produced by a figure generator.
+    """Every chapter's `![](...png)` must (1) resolve under the generator's
+    canonical output/figures/ root and (2) point at a file the generator produces.
 
     This is the irreducible gate for a fillable-textbook template: it catches a
     figure path that does not resolve (e.g. the old scaffolder bug that emitted
-    ``../figures/`` instead of ``../../output/figures/``) and any chapter that
-    references a figure no generator produces. Without it those defects ship green.
+    ``../figures/`` instead of ``../../../output/figures/``, or the stale
+    ``../../output/figures/`` pointing at docs/output/figures) and any chapter
+    that references a figure no generator produces. A basename-only comparison
+    would miss the wrong-root defect, so the expected root comes from the same
+    constant the generator default uses.
     """
+    from template_textbook.textbook_paths import FIGURES_DIR
     from visualization import plots
     from visualization.gallery import generate_gallery_figures
 
-    produced = {p.name for p in plots.generate_all_figures(tmp_path)}
-    produced |= {p.name for p in generate_gallery_figures(tmp_path)}
+    generated_root = tmp_path / "output" / "figures"
+    produced = {p.relative_to(generated_root).as_posix() for p in plots.generate_all_figures(generated_root)}
+    produced |= {p.relative_to(generated_root).as_posix() for p in generate_gallery_figures(generated_root / "gallery")}
 
-    figures_root = (MANUSCRIPT.parent / "output" / "figures").resolve()
+    figures_root = FIGURES_DIR.resolve()
     problems: list[str] = []
     for chapter in CHAPTERS:
         chapter_path = chapter.path(MANUSCRIPT)
@@ -229,12 +234,12 @@ def test_every_chapter_figure_resolves_and_is_producible(tmp_path):
         for image in re.findall(r"!\[[^\]]*\]\(([^)]+\.png)\)", text):
             resolved = (chapter_path.parent / image).resolve()
             try:
-                resolved.relative_to(figures_root)
+                relative = resolved.relative_to(figures_root).as_posix()
             except ValueError:
-                problems.append(f"{chapter.file}: '{image}' does not resolve under output/figures/")
+                problems.append(f"{chapter.file}: '{image}' does not resolve under {FIGURES_DIR}")
                 continue
-            if resolved.name not in produced:
-                problems.append(f"{chapter.file}: '{resolved.name}' is not produced by any generator")
+            if relative not in produced or not (generated_root / relative).exists():
+                problems.append(f"{chapter.file}: '{relative}' is not produced by any generator")
     assert not problems, problems
 
 

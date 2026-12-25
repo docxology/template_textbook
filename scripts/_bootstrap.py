@@ -12,7 +12,10 @@ if str(_SRC) not in sys.path:
     sys.path.insert(0, str(_SRC))
 
 from template_textbook.textbook_paths import (  # noqa: E402
+    DIAGRAMS_DIR,
+    FIGURES_DIR,
     MANUSCRIPT,
+    OUTPUT_DIR,
     PROJECT,
     SCRIPTS_DIR,
     SRC,
@@ -22,7 +25,10 @@ from template_textbook.textbook_paths import (  # noqa: E402
 )
 
 __all__ = [
+    "DIAGRAMS_DIR",
+    "FIGURES_DIR",
     "MANUSCRIPT",
+    "OUTPUT_DIR",
     "PROJECT",
     "SCRIPTS_DIR",
     "SRC",

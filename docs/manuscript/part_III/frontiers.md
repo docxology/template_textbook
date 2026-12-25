@@ -1,6 +1,6 @@
 # Frontiers and Open Problems {#sec:part_III_frontiers}
 
-![Dimensionless static response curves illustrate how shape and scale are distinct choices.](../../output/figures/part_III_frontiers.png){#fig:part_III_frontiers width=90%}
+![Dimensionless static response curves illustrate how shape and scale are distinct choices.](../../../output/figures/part_III_frontiers.png){#fig:part_III_frontiers width=90%}
 
 <!-- alt: Three response curves share the same output scale and midpoint but have different slopes near the midpoint; equal normalized range does not make the relationships identical. -->
 

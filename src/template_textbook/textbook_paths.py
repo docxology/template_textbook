@@ -23,6 +23,9 @@ from pathlib import Path
 PROJECT = Path(__file__).resolve().parents[2]
 SRC = PROJECT / "src"
 SCRIPTS_DIR = PROJECT / "scripts"
+OUTPUT_DIR = PROJECT / "output"
+FIGURES_DIR = OUTPUT_DIR / "figures"
+DIAGRAMS_DIR = FIGURES_DIR / "mermaid"
 
 
 def manuscript_dir(project: Path) -> Path:
@@ -123,7 +126,10 @@ def discover_template_root(start: Path) -> Path | None:
 
 
 __all__ = [
+    "DIAGRAMS_DIR",
+    "FIGURES_DIR",
     "MANUSCRIPT",
+    "OUTPUT_DIR",
     "PROJECT",
     "SCRIPTS_DIR",
     "SRC",

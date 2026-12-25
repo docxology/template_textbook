@@ -1,6 +1,6 @@
 # Core Methods and Tools {#sec:part_0_core_methods}
 
-![A deterministic synthetic scatter and its least-squares line; visible residuals contrast with the exact arithmetic example.](../../output/figures/part_0_core_methods.png){#fig:part_0_core_methods width=90%}
+![A deterministic synthetic scatter and its least-squares line; visible residuals contrast with the exact arithmetic example.](../../../output/figures/part_0_core_methods.png){#fig:part_0_core_methods width=90%}
 
 <!-- alt: Twenty-five synthetic points follow an increasing trend with a smooth oscillating deviation; a fitted straight line summarizes the trend while leaving visible positive and negative residuals. -->
 

@@ -9,7 +9,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from _bootstrap import PROJECT as PROJECT_DIR, ensure_project_paths
+from _bootstrap import DIAGRAMS_DIR, ensure_project_paths
 
 ensure_project_paths()
 
@@ -21,7 +21,7 @@ def main() -> int:
 
     logger = get_logger(__name__)
     parser = argparse.ArgumentParser(description="Render all template_textbook Mermaid diagrams")
-    parser.add_argument("--output-dir", type=Path, default=PROJECT_DIR / "output" / "figures" / "mermaid")
+    parser.add_argument("--output-dir", type=Path, default=DIAGRAMS_DIR)
     args = parser.parse_args()
 
     results = generate_all_diagrams(args.output_dir)

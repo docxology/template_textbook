@@ -25,3 +25,6 @@ coverage_project.json
 
 # Local Mermaid render config (machine-specific Chrome path)
 .puppeteer.json
+
+# Disposable build output (figures, diagrams, analysis data)
+output/

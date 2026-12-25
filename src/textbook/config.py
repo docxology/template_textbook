@@ -72,6 +72,14 @@ class ChapterRef:
         """Absolute path to the chapter markdown file."""
         return resolve_manuscript_path(manuscript_dir, self.directory, self.file)
 
+    def lab_path(self, manuscript_dir: Path) -> Path:
+        """Absolute path to the chapter's lab file."""
+        return resolve_manuscript_path(manuscript_dir, "labs", self.part_id, f"lab_{self.stem}.md")
+
+    def question_path(self, manuscript_dir: Path) -> Path:
+        """Absolute path to the chapter's question-bank file."""
+        return resolve_manuscript_path(manuscript_dir, "questions", self.part_id, f"q_{self.stem}.md")
+
 
 def load_config(path: Path | str | None = None) -> dict[str, Any]:
     """Load the manuscript config YAML into a dict.
@@ -233,6 +241,7 @@ def validate_config(config: dict[str, Any]) -> list[str]:
         if not isinstance(pid, str):
             issues.append(f"units[{index}] id must be a string")
             continue
+        issues.extend(_validate_relative_path(pid, f"units[{index}].id", directory_only=True))
         if pid in seen_ids:
             issues.append(f"duplicate part id: {pid}")
         seen_ids.add(pid)

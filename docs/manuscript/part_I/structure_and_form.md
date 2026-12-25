@@ -1,6 +1,6 @@
 # Structure and Form {#sec:part_I_structure_and_form}
 
-![Dimensionless static response curves illustrate how shape and scale are distinct choices.](../../output/figures/part_I_structure_and_form.png){#fig:part_I_structure_and_form width=90%}
+![Dimensionless static response curves illustrate how shape and scale are distinct choices.](../../../output/figures/part_I_structure_and_form.png){#fig:part_I_structure_and_form width=90%}
 
 <!-- alt: Three response curves share the same output scale and midpoint but have different slopes near the midpoint; equal normalized range does not make the relationships identical. -->
 
