@@ -5,3 +5,5 @@
 (``mmdc``) when available and falls back to writing the ``.mmd`` source so the
 build never hard-fails on a missing optional tool.
 """
+
+__version__ = "0.2.0"
