@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased]
+
+
+## [0.2.0] - 2026-12-26
+
+### Changed
+
+- Align repository version metadata and docxology public-repository standard compliance surfaces.
 All notable changes to this project are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/) and this project adheres to
 [Semantic Versioning](https://semver.org/).
