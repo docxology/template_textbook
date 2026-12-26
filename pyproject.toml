@@ -88,3 +88,10 @@ research-project-template = { path = "../../..", editable = true }
 platform_version = "5.3.0"
 tested_python_versions = ["3.14", "3.15"]
 required_unpaid_capabilities = []
+
+[tool.ruff]
+line-length = 120
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["E9", "F63", "F7", "F82"]

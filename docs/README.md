@@ -57,3 +57,5 @@ for checkout tests and its [standalone recipe](../README.md#standalone-project-c
 for an independent export. Do not substitute the Root environment for the
 declared project development dependencies. Figures and diagrams are produced
 by scripts, never by hand; generation is separate from native rendering acceptance.
+
+- [Generated API index](api/index.md) — module and entry-point reference for the textbook scaffold.
