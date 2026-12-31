@@ -18,7 +18,11 @@ INLINE_CODE_PATTERN = re.compile(r"`[^`\n]*`")
 
 def _markdown_files() -> list[Path]:
     return sorted(
-        [*PROJECT_ROOT.glob("*.md"), *(PROJECT_ROOT / "docs").rglob("*.md")]
+        [
+            *PROJECT_ROOT.glob("*.md"),
+            *(PROJECT_ROOT / "docs").rglob("*.md"),
+            *(PROJECT_ROOT / ".agents/skills").glob("*/SKILL.md"),
+        ]
     )
 
 
@@ -38,7 +42,8 @@ def _broken_links() -> list[str]:
                 continue
             if "<" in target or ">" in target:
                 continue
-            if not (markdown.parent / target).exists():
+            destination = (markdown.parent / target).resolve()
+            if not destination.is_relative_to(PROJECT_ROOT) or not destination.exists():
                 broken.append(f"{markdown.relative_to(PROJECT_ROOT)} -> {target}")
     return broken
 

@@ -1,16 +1,21 @@
 # Changelog
 
-## [Unreleased]
-
-
-## [0.2.0] - 2026-12-26
-
-### Changed
-
-- Align repository version metadata and docxology public-repository standard compliance surfaces.
 All notable changes to this project are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/) and this project adheres to
 [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+### Fixed
+
+- Check the manuscript configuration, bibliography and full section list against the render manifest.
+- Correct the standalone exemplar link and distinguish published metadata from the working version.
+
+## [0.2.0] - Unreleased
+
+### Changed
+
+- Aligned version metadata and repository checks on 2026-12-26.
 
 ## 0.1.2 — 2026-06-26
 
