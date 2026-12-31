@@ -337,16 +337,51 @@ def check_manuscript(root: Path, output_dir: Path | None = None) -> list[dict[st
         return checks
     try:
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    except json.JSONDecodeError as error:
+    except (OSError, json.JSONDecodeError, UnicodeDecodeError) as error:
         checks.append(_check("manuscript.render.manifest", "required", False, f"invalid manifest: {error}"))
         return checks
+    for field in ("sources", "outputs"):
+        entries = manifest.get(field) if isinstance(manifest, dict) else None
+        if not isinstance(entries, dict) or not entries:
+            checks.append(_check("manuscript.render.manifest", "required", False, f"invalid or missing {field}"))
+            return checks
+    if any(check["status"] == "fail" for check in checks):
+        return checks
+
     base = manuscript_dir(root)
-    sources = manifest.get("sources") or {}
-    stale = [name for name, digest in sources.items() if not (base / name).is_file() or _sha256(base / name) != digest]
-    checks.append(_check("manuscript.render.sources", "required", not stale, ", ".join(stale) or "sources match manifest"))
-    outputs = manifest.get("outputs") or {}
-    bad = [name for name, digest in outputs.items() if not (out / name).is_file() or _sha256(out / name) != digest]
-    checks.append(_check("manuscript.render.outputs", "required", not bad, ", ".join(bad) or "outputs match manifest"))
+    names, _ = _listed_files(root, load_config(root))
+    sources = manifest["sources"]
+    # Read only configured paths. Unexpected manifest keys are stale even if the files still exist.
+    stale = set(sources).difference(names)
+    stale.update(name for name in names if sources.get(name) != _sha256(base / name))
+    for field, name in (("config", "config.yaml"), ("bibliography", "references.bib")):
+        if manifest.get(field) != _sha256(base / name):
+            stale.add(name)
+    detail = ", ".join(sorted(stale)) or "sources match manifest"
+    checks.append(_check("manuscript.render.sources", "required", not stale, detail))
+    outputs = manifest["outputs"]
+    formats = manifest.get("formats")
+    skipped = manifest.get("skipped")
+    if (
+        not isinstance(formats, list)
+        or not all(isinstance(fmt, str) for fmt in formats)
+        or (skipped != [] and not (skipped == ["pdf"] and "pdf" in formats))
+    ):
+        checks.append(_check("manuscript.render.manifest", "required", False, "invalid formats or skipped"))
+        return checks
+
+    # The renderer always writes combined Markdown, even for an HTML-only request.
+    expected = {"_combined_manuscript.md"}
+    for fmt in ("html", "pdf"):
+        if fmt in formats and fmt not in skipped:
+            expected.add(f"manuscript.{fmt}")
+    bad = set(outputs).difference(expected)
+    for name in expected:
+        path = out / name
+        if path.is_symlink() or not path.is_file() or outputs.get(name) != _sha256(path):
+            bad.add(name)
+    detail = ", ".join(sorted(bad)) or "outputs match manifest"
+    checks.append(_check("manuscript.render.outputs", "required", not bad, detail))
     return checks
 
 
