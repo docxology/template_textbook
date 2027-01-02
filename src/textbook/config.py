@@ -11,6 +11,9 @@ import yaml
 
 from template_textbook.textbook_paths import manuscript_dir
 
+# Ordered Markdown sections required by the standalone summary renderer.
+PROJECT_SCHEMA_EXTENSION = {"files": list}
+
 DEFAULT_MANUSCRIPT = manuscript_dir(Path(__file__).resolve().parents[2])
 
 
@@ -212,8 +215,8 @@ def declared_appendix_paths(manuscript_dir: Path, config: dict[str, Any], catego
     return paths
 
 
-def validate_config(config: dict[str, Any]) -> list[str]:
-    """Return a list of human-readable structural problems (empty == valid)."""
+def validate_config(config: dict[str, Any], *, selected_part: str | None = None) -> list[str]:
+    """Check the book structure and any requested unit ID before writing."""
     issues: list[str] = []
     if "parts" in config:
         issues.append("parts is retired; migrate the book structure to units")
@@ -278,6 +281,9 @@ def validate_config(config: dict[str, Any]) -> list[str]:
                 seen_paths.add(key)
             if not chapter.get("title"):
                 issues.append(f"chapter {pid}/{file} missing title")
+
+    if selected_part is not None and selected_part not in seen_ids:
+        issues.append(f"unknown part ID: {selected_part!r}")
 
     front_matter = config.get("front_matter")
     if isinstance(front_matter, dict):

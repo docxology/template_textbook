@@ -6,8 +6,10 @@ from __future__ import annotations
 import pytest
 
 from infrastructure.core.config.loader import validate_config_keys as validate_shared_config_keys
+from infrastructure.core.config.schema import register_project_schema_extension
 from textbook.config import (
     DEFAULT_MANUSCRIPT,
+    PROJECT_SCHEMA_EXTENSION,
     ChapterRef,
     UnitIntroRef,
     declared_chapter_paths,
@@ -111,14 +113,20 @@ def test_validate_real_config_is_clean():
     assert validate_config(load_config()) == []
 
 
-def test_real_config_uses_only_shared_top_level_schema_keys():
-    """Project-owned settings stay below the shared project_config namespace."""
+def test_real_config_uses_only_shared_and_declared_renderer_keys():
+    """Allow the standalone renderer file list only for this project."""
+    project = "templates/template_textbook"
+    register_project_schema_extension(project, PROJECT_SCHEMA_EXTENSION)
     config = load_config()
+    assert isinstance(config["files"], list) and config["files"]
+    assert all(isinstance(path, str) and path.endswith(".md") for path in config["files"])
+    assert validate_shared_config_keys({"fiels": config["files"]}, project_name=project)
+    assert validate_shared_config_keys({"files": config["files"]}, project_name="unrelated")
     assert (
         validate_shared_config_keys(
             config,
             DEFAULT_MANUSCRIPT / "config.yaml",
-            project_name="templates/template_textbook",
+            project_name=project,
         )
         == []
     )

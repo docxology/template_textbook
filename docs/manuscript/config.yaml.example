@@ -252,3 +252,18 @@ llm:
   translations:
     enabled: false
     languages: []
+
+# Summary edition consumed by the standalone manuscript renderer.
+paper:
+  title: "Your Template Textbook"
+  version: "1.0.0"
+files:
+  - 00_abstract.md
+  - 01_introduction.md
+  - 02_methods.md
+  - 03_results.md
+  - 04_discussion.md
+  - 99_references.md
+  - front_matter.md
+  - glossary.md
+  - preface.md
