@@ -24,6 +24,11 @@ jobs:
           uv pip install --no-sources --python .venv/bin/python \
             "research-project-template @ https://github.com/docxology/template/releases/download/v5.3.0/research_project_template-5.3.0-py3-none-any.whl#sha256=a772ae6957638d56200b4aa62738b68d7f070a201f66e071d6646d7afac75d9f" \
             ".[dev]" ruff
+      - name: Install Pandoc for the EPUB gallery test
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends pandoc
+          pandoc --version
       - name: Lint
         run: .venv/bin/python -m ruff check src scripts tests
       - name: Test with coverage and manuscript/link validation
