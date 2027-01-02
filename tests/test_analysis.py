@@ -95,6 +95,7 @@ def test_computed_evidence_supports_authored_strict_analysis(
 ) -> None:
     import json
 
+    from infrastructure.core.pipeline.artifacts import STABLE_LOCAL_OUTPUT_INVENTORY_MODE
     from infrastructure.validation.evidence_registry import (
         build_project_evidence_registry,
         validate_text_against_registry,
@@ -106,7 +107,10 @@ def test_computed_evidence_supports_authored_strict_analysis(
     data = tmp_path / "output/data/worked_model_summary.json"
     data.parent.mkdir(parents=True)
     data.write_text(json.dumps(summary), encoding="utf-8")
-    registry = build_project_evidence_registry(tmp_path)
+    # The computed fixture is temporary and has no Git publication inventory.
+    registry = build_project_evidence_registry(
+        tmp_path, output_inventory_mode=STABLE_LOCAL_OUTPUT_INVENTORY_MODE
+    )
     target_values = {"-1.4", "17.59", "2.236"}
     unsupported = set()
     for relative in (

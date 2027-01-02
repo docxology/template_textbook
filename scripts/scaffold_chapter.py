@@ -31,12 +31,12 @@ def main() -> int:
     logger = get_logger(__name__)
     parser = argparse.ArgumentParser(description="Scaffold missing textbook stub files")
     parser.add_argument("--force", action="store_true", help="Overwrite existing files")
-    parser.add_argument("--part", help="Only scaffold chapters in this part id (e.g. part_I)")
+    parser.add_argument("--part", help="Scaffold only this declared unit ID (e.g. part_I)")
     args = parser.parse_args()
 
     manuscript = MANUSCRIPT_DIR
     config = load_config(manuscript)
-    problems = validate_config(config)
+    problems = validate_config(config, selected_part=args.part)
     if problems:
         print(f"[scaffold_chapter] refusing to write: {len(problems)} config problem(s):")
         for problem in problems:
@@ -50,7 +50,7 @@ def main() -> int:
         chapters_by_part.setdefault(chapter.part_id, []).append(chapter)
 
     for intro in iter_unit_intros(config):
-        if args.part and intro.part_id != args.part:
+        if args.part is not None and intro.part_id != args.part:
             continue
         intro_path = intro.path(manuscript)
         intro_text = content.scaffold_unit_intro(intro, chapters_by_part.get(intro.part_id, []))
@@ -62,7 +62,7 @@ def main() -> int:
             written += 1
 
     for chapter in iter_chapters(config):
-        if args.part and chapter.part_id != args.part:
+        if args.part is not None and chapter.part_id != args.part:
             continue
         targets = [
             (chapter.path(manuscript), content.scaffold_chapter(chapter)),

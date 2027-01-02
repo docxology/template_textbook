@@ -8,6 +8,10 @@ All notable changes to this project are documented here. The format is based on
 
 ### Fixed
 
+- Declare the summary renderer file list in the textbook schema and example. Read temporary test evidence from the local inventory.
+
+- Reject empty or unknown `--part` values before scaffolding a textbook, including with `--force`.
+
 - Check the manuscript configuration, bibliography and full section list against the render manifest.
 - Correct the standalone exemplar link and distinguish published metadata from the working version.
 

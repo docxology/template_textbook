@@ -224,3 +224,58 @@ units:
     assert "units[0].id" in result.stdout
     assert list(tmp_path.rglob("lab_chapter.md")) == []
     assert list(tmp_path.rglob("q_chapter.md")) == []
+
+
+@pytest.mark.parametrize(
+    ("part", "expected_code", "expected_writes"),
+    [("part_II", 1, 0), ("", 1, 0), ("disabled", 0, 0), ("part_I", 0, 4)],
+)
+def test_scaffold_cli_selects_declared_units(tmp_path, part, expected_code, expected_writes):
+    """An explicit selector must name a unit, even when no chapter is enabled."""
+    project = tmp_path / "project"
+    _copy_project_shell(project)
+    _write_config(
+        project,
+        """book:
+  title: Test
+units:
+  - id: part_I
+    title: First
+    intro_file: intro.md
+    chapters:
+      - file: chapter.md
+        title: Chapter
+  - id: disabled
+    title: Later
+    chapters:
+      - file: draft.md
+        title: Draft
+        enabled: false
+""",
+    )
+    manuscript = project / "docs" / "manuscript"
+    config_bytes = (manuscript / "config.yaml").read_bytes()
+    result = subprocess.run(
+        [sys.executable, "scripts/scaffold_chapter.py", "--part", part, "--force"],
+        cwd=project,
+        capture_output=True,
+        text=True,
+        timeout=30,
+        check=False,
+    )
+
+    assert result.returncode == expected_code, result.stderr
+    if expected_code:
+        assert f"unknown part ID: {part!r}" in result.stdout
+    else:
+        assert f"{expected_writes} written" in result.stdout
+    assert (manuscript / "config.yaml").read_bytes() == config_bytes
+    if not expected_writes:
+        assert list(manuscript.iterdir()) == [manuscript / "config.yaml"]
+    else:
+        assert {p.relative_to(manuscript).as_posix() for p in manuscript.rglob("*.md")} == {
+            "part_I/intro.md",
+            "part_I/chapter.md",
+            "labs/part_I/lab_chapter.md",
+            "questions/part_I/q_chapter.md",
+        }
